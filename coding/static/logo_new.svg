@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#357a50;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#66BB6A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4CAF50;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="lightGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#81C784;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#66BB6A;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 阴影滤镜 -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="rgba(0,0,0,0.2)"/>
+    </filter>
+    
+    <!-- 发光效果 -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/> 
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景圆形 -->
+  <circle cx="100" cy="100" r="90" fill="url(#mainGradient)" filter="url(#shadow)"/>
+  
+  <!-- 内层装饰圆环 -->
+  <circle cx="100" cy="100" r="75" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+  
+  <!-- AI大脑图标 -->
+  <g transform="translate(100,70)">
+    <!-- 大脑主体 -->
+    <path d="M-25,-15 C-25,-25 -15,-30 0,-30 C15,-30 25,-25 25,-15 C25,-5 20,0 15,5 C10,8 5,10 0,10 C-5,10 -10,8 -15,5 C-20,0 -25,-5 -25,-15 Z" 
+          fill="url(#lightGradient)" filter="url(#glow)"/>
+    
+    <!-- 大脑纹理线条 -->
+    <path d="M-15,-20 Q-5,-18 5,-20 M-10,-10 Q0,-8 10,-10 M-8,0 Q0,2 8,0" 
+          stroke="rgba(255,255,255,0.6)" stroke-width="1.5" fill="none"/>
+    
+    <!-- AI芯片元素 -->
+    <rect x="-3" y="-8" width="6" height="6" rx="1" fill="rgba(255,255,255,0.8)"/>
+    <circle cx="0" cy="-5" r="1" fill="url(#mainGradient)"/>
+  </g>
+  
+  <!-- 对话气泡 -->
+  <g transform="translate(130,120)">
+    <ellipse cx="0" cy="0" rx="18" ry="12" fill="url(#accentGradient)" filter="url(#shadow)"/>
+    <circle cx="-6" cy="-2" r="2" fill="rgba(255,255,255,0.9)"/>
+    <circle cx="0" cy="-2" r="2" fill="rgba(255,255,255,0.9)"/>
+    <circle cx="6" cy="-2" r="2" fill="rgba(255,255,255,0.9)"/>
+    <!-- 气泡尾巴 -->
+    <path d="M-12,8 L-8,12 L-4,8 Z" fill="url(#accentGradient)"/>
+  </g>
+  
+  <!-- 面试官图标 -->
+  <g transform="translate(70,120)">
+    <!-- 头部 -->
+    <circle cx="0" cy="-8" r="8" fill="url(#lightGradient)"/>
+    <!-- 身体 -->
+    <rect x="-6" y="0" width="12" height="16" rx="6" fill="url(#accentGradient)"/>
+    <!-- 领带 -->
+    <path d="M-2,2 L2,2 L3,12 L0,14 L-3,12 Z" fill="url(#mainGradient)"/>
+  </g>
+  
+  <!-- 数据流动效果 -->
+  <g opacity="0.7">
+    <circle cx="60" cy="80" r="2" fill="url(#lightGradient)">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="140" cy="80" r="2" fill="url(#lightGradient)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="100" cy="160" r="2" fill="url(#lightGradient)">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- 连接线 -->
+  <g stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none" opacity="0.8">
+    <path d="M85,85 Q100,75 115,85"/>
+    <path d="M85,115 Q100,125 115,115"/>
+  </g>
+  
+  <!-- 外圈装饰 -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+</svg>

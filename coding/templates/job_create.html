@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>填写岗位信息 - 智面通AI面试智能体</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+           background: linear-gradient(135deg, #f0faf5 0%, #e6f7f0 100%);
+            font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+        }
+        .step-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 36px;
+            margin-bottom: 36px;
+        }
+        .step {
+            padding: 0 36px;
+            font-size: 17px;
+            color: #b7e2c6;
+            font-weight: 500;
+        }
+        .step.active {
+            color: #357a50;
+            font-weight: 700;
+            border-bottom: 2.5px solid #357a50;
+            background: none;
+        }
+        .step-arrow {
+            color: #b7e2c6;
+            font-size: 18px;
+        }
+        .main-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .main-subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 36px;
+        }
+        .job-main {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .job-types {
+            width: 220px;
+            background: none;
+            border-radius: 16px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .job-types-title {
+            background: #fff;
+            border-radius: 12px 12px 0 0;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 18px;
+            color: #357a50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #e6f4ea;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .job-types-title:hover {
+            background: #f6fbf8;
+        }
+        .job-types-title.selected {
+            background: #e6f4ea;
+            color: #222;
+            font-weight: 700;
+        }
+        .job-type-btn {
+            background: #fff;
+            border: none;
+            border-radius: 8px;
+            margin: 6px 0;
+            padding: 13px 0;
+            font-size: 16px;
+            color: #357a50;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .job-type-btn.selected, .job-type-btn:hover {
+            background: #e6f4ea;
+            color: #222;
+            font-weight: 600;
+        }
+        .job-type-btn.selected {
+            background: #357a50;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(53, 122, 80, 0.2);
+            transform: translateY(-2px);
+        }
+        .job-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            min-height: 500px;
+        }
+        .job-input, .job-textarea {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 16px;
+            color: #222;
+            box-sizing: border-box;
+            margin-bottom: 0;
+            outline: none;
+            resize: none;
+            font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+        }
+        .job-textarea {
+            min-height: 180px;
+            max-height: 300px;
+        }
+        .job-input:focus, .job-textarea:focus {
+            border: 1.5px solid #b7e2c6;
+            background: #f6fbf8;
+        }
+        .job-form-row {
+            display: flex;
+            gap: 18px;
+        }
+        .job-form-row > * {
+            flex: 1;
+        }
+        .job-form-footer {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 36px;
+        }
+        .job-btn {
+            padding: 14px 38px;
+            background: #e6f4ea;
+            border: none;
+            border-radius: 12px;
+            color: #357a50;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .job-btn.primary {
+            background: #357a50;
+            color: #fff;
+        }
+        .job-btn.primary:hover {
+            background: #285c3c;
+        }
+        .job-btn:hover {
+            background: #b7e2c6;
+            color: #fff;
+        }
+        @media (max-width: 900px) {
+            .job-main { flex-direction: column; align-items: stretch; }
+            .job-types { width: 100%; flex-direction: row; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="step-bar">
+        <span class="step active">填写岗位信息</span>
+        <span class="step-arrow">&gt;</span>
+        <span class="step">选择简历</span>
+        <span class="step-arrow">&gt;</span>
+        <span class="step">准备完成</span>
+    </div>
+    <div class="main-title">准备面试什么岗位呢?</div>
+    <div class="main-subtitle">了解你的求职岗位，提问和回答的针对性更强</div>
+    <div class="job-main">
+        <div class="job-types">
+            <div class="job-types-title" onclick="clearAllAndSelect(this)">你的岗位</div>
+            <button class="job-type-btn" onclick="selectJobType(this, 'AI算法工程师')">AI算法工程师</button>
+            <button class="job-type-btn" onclick="selectJobType(this, '机器学习工程师')">机器学习工程师</button>
+            <button class="job-type-btn" onclick="selectJobType(this, '大数据开发工程师')">大数据开发工程师</button>
+            <button class="job-type-btn" onclick="selectJobType(this, '数据分析师')">数据分析师</button>
+            <button class="job-type-btn" onclick="selectJobType(this, '物联网开发工程师')">物联网开发工程师</button>
+            <button class="job-type-btn" onclick="selectJobType(this, '嵌入式工程师')">嵌入式工程师</button>
+            <button class="job-type-btn" onclick="selectJobType(this, '智能系统架构师')">智能系统架构师</button>
+            <button class="job-type-btn" onclick="selectJobType(this, 'AI产品经理')">AI产品经理</button>
+            <button class="job-type-btn" onclick="selectJobType(this, '智能运维工程师')">智能运维工程师</button>
+        </div>
+        <form class="job-form" method="POST" action="{{ url_for('job_create') }}">
+            <div class="job-form-group">
+                <input id="job-title-input" name="title" class="job-input" type="text" placeholder="请输入岗位名称" maxlength="50" required>
+            </div>
+            <div class="job-form-group" style="position:relative;">
+                <textarea name="description" class="job-textarea" placeholder="请输入岗位描述，AI会根据具体的岗位要求、工作职责，生成面试问题、规划模拟面试流程，AI生成面试回答。" maxlength="2000" oninput="updateCount(this, 'desc-count')"></textarea>
+                <div style="position:absolute;right:16px;bottom:10px;color:#bbb;font-size:14px;"> <span id="desc-count">0</span> / 2000</div>
+            </div>
+            <div class="job-form-group">
+                <input name="company_name" class="job-input" type="text" placeholder="(可选)请输入公司名称" maxlength="50">
+            </div>
+            <div class="job-form-group" style="position:relative;">
+                <textarea name="company_description" class="job-textarea" placeholder="(可选)请输入公司简介，当面试时提及公司业务情况，AI会根据描述，生成恰当的回答。" maxlength="2000" oninput="updateCount(this, 'company-count')"></textarea>
+                <div style="position:absolute;right:16px;bottom:10px;color:#bbb;font-size:14px;"> <span id="company-count">0</span> / 2000</div>
+            </div>
+            <div class="job-form-footer">
+                <button type="button" class="job-btn" onclick="window.location.href='/dashboard'">返回首页</button>
+                <button type="submit" class="job-btn primary">下一步</button>
+            </div>
+        </form>
+        <script>
+        function updateCount(textarea, id) {
+            document.getElementById(id).innerText = textarea.value.length;
+        }
+        
+        function clearAllAndSelect(titleElement) {
+            // 移除所有按钮的selected类
+            const buttons = document.querySelectorAll('.job-type-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            
+            // 为标题添加selected类
+            titleElement.classList.add('selected');
+            
+            // 清空所有输入框
+            document.getElementById('job-title-input').value = '';
+            
+            // 清空所有文本区域
+            const textareas = document.querySelectorAll('.job-textarea');
+            textareas.forEach(textarea => {
+                textarea.value = '';
+                const countId = textarea.getAttribute('oninput').match(/updateCount\(this, '(.+?)'\)/)[1];
+                updateCount(textarea, countId);
+            });
+            
+            // 聚焦到岗位名称输入框
+            document.getElementById('job-title-input').focus();
+        }
+        
+        function selectJobType(button, jobTitle) {
+            // 移除所有按钮的selected类
+            const buttons = document.querySelectorAll('.job-type-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            
+            // 移除标题的selected类
+            document.querySelector('.job-types-title').classList.remove('selected');
+            
+            // 为当前按钮添加selected类
+            button.classList.add('selected');
+            
+            // 将岗位名称填入输入框
+            document.getElementById('job-title-input').value = jobTitle;
+            
+            // 根据不同岗位，可以预填一些岗位描述
+            const descriptions = {
+                'AI算法工程师': '负责人工智能算法研发，包括深度学习、机器学习模型设计与优化。主要工作内容包括：\n1. 研发和优化深度学习算法，包括CNN、RNN、Transformer等架构\n2. 熟练使用TensorFlow、PyTorch、Keras等深度学习框架\n3. 负责模型训练、调优和部署，具备分布式训练经验\n4. 参与算法论文研究，跟踪前沿技术发展\n5. 与产品团队协作，将算法落地到实际业务场景\n6. 具备扎实的数学基础，熟悉线性代数、概率论、统计学\n7. 熟悉Python编程，了解CUDA编程优化',
+                '机器学习工程师': '负责机器学习模型的开发、训练和部署，具备扎实的数学基础和编程能力。主要职责包括：\n1. 设计和实现机器学习算法，包括监督学习、无监督学习、强化学习\n2. 熟悉MLOps流程，包括数据预处理、特征工程、模型训练、验证和部署\n3. 使用Scikit-learn、XGBoost、LightGBM等机器学习库\n4. 负责模型性能监控和持续优化\n5. 参与A/B测试，评估模型效果\n6. 熟悉Docker、Kubernetes等容器化技术\n7. 具备数据挖掘和统计分析能力',
+                '大数据开发工程师': '负责大数据平台建设和数据处理，熟悉分布式计算和存储技术。主要工作包括：\n1. 熟悉Hadoop生态系统，包括HDFS、MapReduce、Yarn\n2. 精通Apache Spark进行大规模数据处理和分析\n3. 熟悉Kafka、Flume等数据采集和流处理技术\n4. 掌握Hive、HBase、Elasticsearch等数据存储技术\n5. 负责数据仓库设计和ETL流程开发\n6. 熟悉Scala、Java、Python等编程语言\n7. 具备Linux系统管理和Shell脚本编写能力\n8. 了解数据治理和数据质量管理',
+                '数据分析师': '负责数据挖掘和分析，运用统计学方法发现业务洞察。主要职责包括：\n1. 熟练使用SQL进行数据查询和分析\n2. 掌握Python、R等数据分析工具和统计软件\n3. 熟悉pandas、numpy、matplotlib、seaborn等数据分析库\n4. 具备统计学基础，熟悉假设检验、回归分析、时间序列分析\n5. 负责业务数据报表设计和可视化展示\n6. 使用Tableau、Power BI等BI工具\n7. 参与A/B测试设计和结果分析\n8. 具备业务理解能力，能够将数据洞察转化为业务建议',
+                '物联网开发工程师': '负责物联网系统开发，包括硬件接入、数据采集和边缘计算。主要工作内容：\n1. 熟悉传感器技术和数据采集系统开发\n2. 掌握MQTT、CoAP、HTTP等物联网通信协议\n3. 熟悉LoRa、NB-IoT、WiFi、蓝牙等无线通信技术\n4. 具备边缘计算和雾计算开发经验\n5. 熟悉嵌入式Linux系统和实时操作系统\n6. 掌握C/C++、Python、Java等编程语言\n7. 了解云平台集成，如阿里云IoT、腾讯云IoT\n8. 具备硬件调试和系统集成能力',
+                '嵌入式工程师': '负责嵌入式系统开发，熟悉硬件底层编程和系统优化。主要职责包括：\n1. 熟悉ARM Cortex系列处理器架构和编程\n2. 掌握单片机开发，如STM32、ESP32等\n3. 精通C/C++编程，具备汇编语言基础\n4. 熟悉嵌入式Linux系统移植和驱动开发\n5. 掌握RTOS实时操作系统，如FreeRTOS、RT-Thread\n6. 具备硬件电路设计和PCB布线能力\n7. 熟悉各种通信接口，如UART、SPI、I2C、CAN\n8. 具备系统调试和性能优化经验\n9. 了解低功耗设计和电源管理',
+                '智能系统架构师': '负责智能系统整体架构设计，统筹技术选型和系统集成。主要工作包括：\n1. 设计智能系统整体架构，包括数据层、算法层、应用层\n2. 负责AI模型集成和部署架构设计\n3. 进行技术选型和架构评估，确保系统可扩展性\n4. 制定系统性能优化策略和技术标准\n5. 协调算法、开发、运维等多个团队协作\n6. 具备微服务架构和分布式系统设计经验\n7. 熟悉云原生技术，如Docker、Kubernetes\n8. 了解DevOps和CI/CD流程\n9. 具备项目管理和团队领导能力',
+                'AI产品经理': '负责AI产品规划和需求管理，连接技术团队和业务团队。主要职责包括：\n1. 负责AI产品的需求分析和产品规划\n2. 具备一定的技术背景，理解机器学习和深度学习原理\n3. 协调算法工程师、开发工程师和业务团队\n4. 参与产品原型设计和用户体验优化\n5. 负责产品数据分析和效果评估\n6. 制定产品迭代计划和发布策略\n7. 具备市场调研和竞品分析能力\n8. 熟悉敏捷开发流程和项目管理工具\n9. 具备良好的沟通协调和跨部门合作能力',
+                '智能运维工程师': '负责智能化运维体系建设，提升系统稳定性和运维效率。主要工作内容：\n1. 负责AIOps平台开发和智能运维系统建设\n2. 实现自动化监控、告警和故障处理\n3. 开发故障预测和根因分析系统\n4. 熟悉Prometheus、Grafana、ELK等监控工具\n5. 掌握Ansible、Puppet等自动化运维工具\n6. 具备容器化和微服务运维经验\n7. 熟悉云平台运维，如AWS、阿里云、腾讯云\n8. 掌握Python、Shell等脚本编程\n9. 具备机器学习基础，能够应用于运维场景'
+            };
+            
+            // 如果有对应的描述，则填入描述框
+            if (descriptions[jobTitle]) {
+                const textarea = document.querySelector('.job-textarea');
+
+                    textarea.value = descriptions[jobTitle];
+                    updateCount(textarea, 'desc-count');
+
+            }
+        }
+        
+        // 页面加载完成后检查是否有待执行的岗位选择
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查是否有来自AI助手的岗位选择请求
+            if (window.pendingJobSelectionAfterJump) {
+                const jobType = window.pendingJobSelectionAfterJump;
+                console.log('检测到页面加载后的岗位选择请求:', jobType);
+                
+                // 延迟执行，确保页面完全加载
+                setTimeout(() => {
+                    // 查找对应的岗位按钮
+                    const buttons = document.querySelectorAll('.job-type-btn');
+                    let targetButton = null;
+                    
+                    buttons.forEach(button => {
+                        if (button.textContent.trim() === jobType) {
+                            targetButton = button;
+                        }
+                    });
+                    
+                    if (targetButton) {
+                        console.log('找到目标按钮，执行自动选择:', jobType);
+                        // 模拟点击按钮
+                        targetButton.click();
+                        // 清除标记
+                        window.pendingJobSelectionAfterJump = null;
+                    } else {
+                        console.log('未找到对应的岗位按钮:', jobType);
+                    }
+                }, 500);
+            }
+        });
+        </script>
+    </div>
+
+    <!-- 引入AI助手侧边栏 -->
+    {% include 'ai_assistant_sidebar.html' %}
+</body>
+</html>

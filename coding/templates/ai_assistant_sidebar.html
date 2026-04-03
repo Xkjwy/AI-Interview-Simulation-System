@@ -1,0 +1,3249 @@
+<!-- AI助手侧边栏组件 -->
+<div id="aiAssistantSidebar" class="ai-assistant-sidebar">
+    <div class="ai-sidebar-content">
+        <!-- 侧边栏头部 -->
+        <div class="ai-sidebar-header">
+            <div class="ai-assistant-title">
+                <div class="ai-icon">
+                    <svg t="1754247184578" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5575" width="32" height="32">
+                        <path d="M28.668 582.4H114.8v36H28.668z" fill="#6E6E96" p-id="5576"></path>
+                        <path d="M904.944 852.616c0 72.084-58.976 131.068-131.064 131.068H245.864c-72.088 0-131.068-58.98-131.068-131.068V401.92c0-72.088 58.98-131.068 131.068-131.068h528.02c72.084 0 131.064 58.98 131.064 131.068v450.696z" fill="#E2E2EA" p-id="5577"></path>
+                        <path d="M830.064 298.644a125.788 125.788 0 0 1 14.58 58.816v436.492c0 69.812-57.124 126.936-126.94 126.936H206.324a125.736 125.736 0 0 1-58.816-14.576c21.3 40.404 63.74 68.12 112.364 68.12h511.38c69.82 0 126.94-57.12 126.94-126.936V411.012c-0.004-48.628-27.724-91.06-68.128-112.368z" fill="#6E6E96" opacity=".2" p-id="5578"></path>
+                        <path d="M173.788 877.832V448.936c0-68.6 56.128-124.728 124.728-124.728h502.476c20.156 0 43.184 2.728 43.184 2.728-14.84-46.668-49.896-57.884-98.336-57.884H243.364c-68.6 0-124.728 56.128-124.728 124.728v428.892c0 48.444 14.7 78.928 61.956 95.532-8.588-16.892-6.804-20.22-6.804-40.372z" fill="#FFFFFF" p-id="5579"></path>
+                        <path d="M773.884 1001.684H245.864c-82.196 0-149.068-66.872-149.068-149.068V401.92c0-82.196 66.872-149.068 149.068-149.068h528.02c82.196 0 149.072 66.872 149.072 149.068v450.688c-0.012 82.2-66.876 149.076-149.072 149.076zM245.864 288.856c-62.344 0-113.068 50.724-113.068 113.068v450.692c0 62.344 50.724 113.068 113.068 113.068h528.02c62.344 0 113.072-50.724 113.072-113.068V401.92c0-62.344-50.728-113.068-113.072-113.068l-528.02 0.004z" fill="#6E6E96" p-id="5580"></path>
+                        <path d="M337.612 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5581"></path>
+                        <path d="M337.612 647.532c-77.032 0-139.704-62.672-139.704-139.708 0-77.032 62.672-139.704 139.704-139.704 77.036 0 139.708 62.672 139.708 139.704 0 77.036-62.672 139.708-139.708 139.708z m0-243.408c-57.184 0-103.704 46.52-103.704 103.704s46.52 103.708 103.704 103.708c57.184 0 103.708-46.524 103.708-103.708s-46.524-103.704-103.708-103.704z" fill="#6E6E96" p-id="5582"></path>
+                        <path d="M683.548 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5583"></path>
+                        <path d="M683.548 647.532c-77.036 0-139.708-62.672-139.708-139.708 0-77.032 62.672-139.704 139.708-139.704 77.032 0 139.704 62.672 139.704 139.704-0.004 77.036-62.672 139.708-139.704 139.708z m0-243.408c-57.188 0-103.708 46.52-103.708 103.704s46.52 103.708 103.708 103.708c57.18 0 103.704-46.524 103.704-103.708s-46.524-103.704-103.704-103.704zM901.204 582.4h86.128v36h-86.128z" fill="#6E6E96" p-id="5584"></path>
+                        <path d="M339.208 437.144c51.576 0 94.78 35.736 106.276 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.3-109.304s-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.5-48.056 54.704-83.792 106.28-83.792zM683.548 437.144c51.572 0 94.776 35.736 106.272 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.296-109.304-60.368 0-109.304 48.936-109.304 109.304 0 8.788 1.064 17.324 3.024 25.512 11.496-48.056 54.7-83.792 106.28-83.792z" fill="#6E6E96" opacity=".2" p-id="5585"></path>
+                        <path d="M614 775.264h36v104h-36zM374 775.264h36v104h-36zM497.84 775.264h36v104h-36zM497.84 154h36v115.052h-36z" fill="#6E6E96" p-id="5586"></path>
+                        <path d="M512 104m-78 0a78 78 0 1 0 156 0 78 78 0 1 0-156 0Z" fill="#F0F0FF" p-id="5587"></path>
+                        <path d="M512 200c-52.936 0-96-43.064-96-96s43.064-96 96-96c52.932 0 96 43.064 96 96s-43.068 96-96 96z m0-156c-33.084 0-60 26.916-60 60s26.916 60 60 60 60-26.916 60-60-26.916-60-60-60z" fill="#6E6E96" p-id="5588"></path>
+                        <path d="M285.612 466h54V520h-54z" fill="#FFFFFF" opacity=".6" p-id="5589"></path>
+                        <path d="M365.612 534h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5590"></path>
+                        <path d="M627 474h54V528h-54z" fill="#FFFFFF" opacity=".6" p-id="5591"></path>
+                        <path d="M707 542h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5592"></path>
+                    </svg>
+                </div>
+                <span>小智</span>
+            </div>
+            <div class="ai-header-controls">
+                <!-- 形态切换滑块 -->
+                <div class="ai-mode-slider">
+                    <div class="ai-slider-track">
+                        <div class="ai-slider-thumb" id="aiSliderThumb"></div>
+                        <div class="ai-slider-labels">
+                            <span class="ai-slider-label active" data-mode="chat">聊天</span>
+                            <span class="ai-slider-label" data-mode="avatar">虚拟人</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="ai-sidebar-close" onclick="closeAiAssistant()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 侧边栏内容区域 -->
+        <div class="ai-sidebar-body">
+            <!-- 对话模式容器 -->
+            <div class="ai-chat-container ai-mode-container" id="aiChatMode">
+                <div class="ai-chat-messages" id="aiChatMessages">
+                    <!-- 欢迎消息 -->
+                    <div class="ai-message ai-message-assistant">
+                        <div class="ai-message-avatar">
+                            <svg t="1754247184578" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5575" width="20" height="20">
+                                <path d="M28.668 582.4H114.8v36H28.668z" fill="#6E6E96" p-id="5576"></path>
+                                <path d="M904.944 852.616c0 72.084-58.976 131.068-131.064 131.068H245.864c-72.088 0-131.068-58.98-131.068-131.068V401.92c0-72.088 58.98-131.068 131.068-131.068h528.02c72.084 0 131.064 58.98 131.064 131.068v450.696z" fill="#E2E2EA" p-id="5577"></path>
+                                <path d="M830.064 298.644a125.788 125.788 0 0 1 14.58 58.816v436.492c0 69.812-57.124 126.936-126.94 126.936H206.324a125.736 125.736 0 0 1-58.816-14.576c21.3 40.404 63.74 68.12 112.364 68.12h511.38c69.82 0 126.94-57.12 126.94-126.936V411.012c-0.004-48.628-27.724-91.06-68.128-112.368z" fill="#6E6E96" opacity=".2" p-id="5578"></path>
+                                <path d="M173.788 877.832V448.936c0-68.6 56.128-124.728 124.728-124.728h502.476c20.156 0 43.184 2.728 43.184 2.728-14.84-46.668-49.896-57.884-98.336-57.884H243.364c-68.6 0-124.728 56.128-124.728 124.728v428.892c0 48.444 14.7 78.928 61.956 95.532-8.588-16.892-6.804-20.22-6.804-40.372z" fill="#FFFFFF" p-id="5579"></path>
+                                <path d="M773.884 1001.684H245.864c-82.196 0-149.068-66.872-149.068-149.068V401.92c0-82.196 66.872-149.068 149.068-149.068h528.02c82.196 0 149.072 66.872 149.072 149.068v450.688c-0.012 82.2-66.876 149.076-149.072 149.076zM245.864 288.856c-62.344 0-113.068 50.724-113.068 113.068v450.692c0 62.344 50.724 113.068 113.068 113.068h528.02c62.344 0 113.072-50.724 113.072-113.068V401.92c0-62.344-50.728-113.068-113.072-113.068l-528.20 0.004z" fill="#6E6E96" p-id="5580"></path>
+                                <path d="M337.612 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5581"></path>
+                                <path d="M337.612 647.532c-77.032 0-139.704-62.672-139.704-139.708 0-77.032 62.672-139.704 139.704-139.704 77.036 0 139.708 62.672 139.708 139.704 0 77.036-62.672 139.708-139.708 139.708z m0-243.408c-57.184 0-103.704 46.52-103.704 103.704s46.52 103.708 103.704 103.708c57.184 0 103.708-46.524 103.708-103.708s-46.524-103.704-103.708-103.704z" fill="#6E6E96" p-id="5582"></path>
+                                <path d="M683.548 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5583"></path>
+                                <path d="M683.548 647.532c-77.036 0-139.708-62.672-139.708-139.708 0-77.032 62.672-139.704 139.708-139.704 77.032 0 139.704 62.672 139.704 139.704-0.004 77.036-62.672 139.708-139.704 139.708z m0-243.408c-57.188 0-103.708 46.52-103.708 103.704s46.520 103.708 103.708 103.708c57.18 0 103.704-46.524 103.704-103.708s-46.524-103.704-103.704-103.704zM901.204 582.4h86.128v36h-86.128z" fill="#6E6E96" p-id="5584"></path>
+                                <path d="M339.208 437.144c51.576 0 94.78 35.736 106.276 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.3-109.304s-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.5-48.056 54.704-83.792 106.28-83.792zM683.548 437.144c51.572 0 94.776 35.736 106.272 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.296-109.304-60.368 0-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.496-48.056 54.7-83.792 106.28-83.792z" fill="#6E6E96" opacity=".2" p-id="5585"></path>
+                                <path d="M614 775.264h36v104h-36zM374 775.264h36v104h-36zM497.84 775.264h36v104h-36zM497.84 154h36v115.052h-36z" fill="#6E6E96" p-id="5586"></path>
+                                <path d="M512 104m-78 0a78 78 0 1 0 156 0 78 78 0 1 0-156 0Z" fill="#F0F0FF" p-id="5587"></path>
+                                <path d="M512 200c-52.936 0-96-43.064-96-96s43.064-96 96-96c52.932 0 96 43.064 96 96s-43.068 96-96 96z m0-156c-33.084 0-60 26.916-60 60s26.916 60 60 60 60-26.916 60-60-26.916-60-60-60z" fill="#6E6E96" p-id="5588"></path>
+                                <path d="M285.612 466h54V520h-54z" fill="#FFFFFF" opacity=".6" p-id="5589"></path>
+                                <path d="M365.612 534h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5590"></path>
+                                <path d="M627 474h54V528h-54z" fill="#FFFFFF" opacity=".6" p-id="5591"></path>
+                                <path d="M707 542h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5592"></path>
+                            </svg>
+                        </div>
+                        <div class="ai-message-content">
+                            <p>您好！我是小智，您的AI智能助手，很高兴为您服务！</p>
+                            <p>我可以帮助您：</p>
+                            <ul>
+                                <li>提供MBTI极速测试</li>
+                                <li>提供资讯整合功能</li>
+                                <li>解答面试相关问题</li>
+                            </ul>
+                            <p>有什么需要帮助的吗？</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 聊天模式输入区域 -->
+                <div class="ai-chat-input-container">
+                    <div class="ai-chat-input-wrapper">
+                        <textarea 
+                            id="aiChatInput" 
+                            class="ai-chat-input" 
+                            placeholder="请输入您的问题..."
+                            rows="1"
+                            onkeydown="handleAiInputKeydown(event)"
+                            oninput="autoResizeTextarea(this)"
+                        ></textarea>
+                        <div class="ai-chat-buttons">
+                            <button class="ai-chat-voice" onclick="toggleVoiceInput()" id="aiVoiceButton" title="语音输入">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14Z" fill="currentColor"/>
+                                    <path d="M17 11C17 14.53 14.39 17.44 11 17.93V21H13C13.55 21 14 21.45 14 22C14 22.55 13.55 23 13 23H11C10.45 23 10 22.55 10 22C10 21.45 10.45 21 11 21H13V17.93C9.61 17.44 7 14.53 7 11H9C9 13.21 10.79 15 13 15C15.21 15 17 13.21 17 11Z" fill="currentColor"/>
+                                </svg>
+                            </button>
+                            <button class="ai-chat-send" onclick="sendAiMessage()" id="aiSendButton">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI虚拟人模式容器 -->
+            <div class="ai-avatar-container ai-mode-container" id="aiAvatarMode" style="display: none;">
+                <!-- 虚拟人显示区域 -->
+                <div class="ai-avatar-display">
+                    <div class="ai-avatar-video-container">
+                        <!-- 虚拟人视频/动画区域 -->
+                        <div class="ai-avatar-placeholder" id="aiAvatarPlaceholder">
+                            <div class="ai-avatar-icon">
+                                <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="#357a50"/>
+                                </svg>
+                            </div>
+                            <p class="ai-avatar-status">AI虚拟人小智</p>
+                            <p class="ai-avatar-subtitle">正在准备中...</p>
+                        </div>
+                        <!-- 讯飞虚拟人视频容器 -->
+                        <div class="ai-avatar-video-wrapper" id="aiAvatarVideoWrapper" style="display: none;">
+                            <!-- SDK会在这里创建视频元素 -->
+                        </div>
+                        <!-- 字幕显示区域 -->
+                        <div class="ai-avatar-subtitle-display" id="aiAvatarSubtitle" style="display: none;"></div>
+                    </div>
+
+                </div>
+
+                <!-- 虚拟人交互区域 -->
+                <div class="ai-avatar-interaction">
+                    <!-- 状态和控制区域 -->
+                    <div class="ai-avatar-control-row">
+                        <!-- 状态指示器 -->
+                        <div class="ai-status-indicator">
+                            <div class="ai-status-dot"></div>
+                            <span class="ai-status-text">待机中</span>
+                        </div>
+                        
+                        <!-- 集成语音输入按钮和波形可视化器 -->
+                        <div class="ai-avatar-voice-container">
+                            <button class="ai-avatar-voice-main" onclick="toggleAvatarVoiceInput()" id="aiAvatarVoiceButton" title="点击开始语音对话">
+                                <!-- 默认麦克风图标 -->
+                                <div class="ai-voice-icon" id="aiVoiceIcon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14Z" fill="currentColor"/>
+                                        <path d="M17 11C17 14.53 14.39 17.44 11 17.93V21H13C13.55 21 14 21.45 14 22C14 22.55 13.55 23 13 23H11C10.45 23 10 22.55 10 22C10 21.45 10.45 21 11 21H13V17.93C9.61 17.44 7 14.53 7 11H9C9 13.21 10.79 15 13 15C15.21 15 17 13.21 17 11Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                
+                                <!-- 语音波形可视化器（录音时显示） -->
+                                <div class="ai-voice-visualizer" id="aiVoiceVisualizer" style="display: none;">
+                                    <div class="ai-voice-bars">
+                                        <div class="ai-voice-bar"></div>
+                                        <div class="ai-voice-bar"></div>
+                                        <div class="ai-voice-bar"></div>
+                                        <div class="ai-voice-bar"></div>
+                                        <div class="ai-voice-bar"></div>
+                                    </div>
+                                </div>
+                                
+                                <span class="ai-voice-text">语音对话</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 引入 Markdown 解析库 -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- 引入讯飞虚拟人SDK -->
+<script type="module" src="{{ url_for('static', filename='avatar-sdk/index.js') }}"></script>
+
+<!-- AI助手触发按钮 -->
+<button id="aiAssistantTrigger" class="ai-assistant-trigger" onclick="openAiAssistant()">
+    <div class="ai-trigger-icon">
+        <svg t="1754247184578" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5575" width="24" height="24">
+            <path d="M28.668 582.4H114.8v36H28.668z" fill="#6E6E96" p-id="5576"></path>
+            <path d="M904.944 852.616c0 72.084-58.976 131.068-131.064 131.068H245.864c-72.088 0-131.068-58.98-131.068-131.068V401.92c0-72.088 58.98-131.068 131.068-131.068h528.02c72.084 0 131.064 58.98 131.064 131.068v450.696z" fill="#E2E2EA" p-id="5577"></path>
+            <path d="M830.064 298.644a125.788 125.788 0 0 1 14.58 58.816v436.492c0 69.812-57.124 126.936-126.94 126.936H206.324a125.736 125.736 0 0 1-58.816-14.576c21.3 40.404 63.74 68.12 112.364 68.12h511.38c69.82 0 126.94-57.12 126.94-126.936V411.012c-0.004-48.628-27.724-91.06-68.128-112.368z" fill="#6E6E96" opacity=".2" p-id="5578"></path>
+            <path d="M173.788 877.832V448.936c0-68.6 56.128-124.728 124.728-124.728h502.476c20.156 0 43.184 2.728 43.184 2.728-14.84-46.668-49.896-57.884-98.336-57.884H243.364c-68.6 0-124.728 56.128-124.728 124.728v428.892c0 48.444 14.7 78.928 61.956 95.532-8.588-16.892-6.804-20.22-6.804-40.372z" fill="#FFFFFF" p-id="5579"></path>
+            <path d="M773.884 1001.684H245.864c-82.196 0-149.068-66.872-149.068-149.068V401.92c0-82.196 66.872-149.068 149.068-149.068h528.02c82.196 0 149.072 66.872 149.072 149.068v450.688c-0.012 82.2-66.876 149.076-149.072 149.076zM245.864 288.856c-62.344 0-113.068 50.724-113.068 113.068v450.692c0 62.344 50.724 113.068 113.068 113.068h528.02c62.344 0 113.072-50.724 113.072-113.068V401.92c0-62.344-50.728-113.068-113.072-113.068l-528.20 0.004z" fill="#6E6E96" p-id="5580"></path>
+            <path d="M337.612 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5581"></path>
+            <path d="M337.612 647.532c-77.032 0-139.704-62.672-139.704-139.708 0-77.032 62.672-139.704 139.704-139.704 77.036 0 139.708 62.672 139.708 139.704 0 77.036-62.672 139.708-139.708 139.708z m0-243.408c-57.184 0-103.704 46.52-103.704 103.704s46.52 103.708 103.704 103.708c57.184 0 103.708-46.524 103.708-103.708s-46.524-103.704-103.708-103.704z" fill="#6E6E96" p-id="5582"></path>
+            <path d="M683.548 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5583"></path>
+            <path d="M683.548 647.532c-77.036 0-139.708-62.672-139.708-139.708 0-77.032 62.672-139.704 139.708-139.704 77.032 0 139.704 62.672 139.704 139.704-0.004 77.036-62.672 139.708-139.704 139.708z m0-243.408c-57.188 0-103.708 46.52-103.708 103.704s46.52 103.708 103.708 103.708c57.18 0 103.704-46.524 103.704-103.708s-46.524-103.704-103.704-103.704zM901.204 582.4h86.128v36h-86.128z" fill="#6E6E96" p-id="5584"></path>
+            <path d="M339.208 437.144c51.576 0 94.78 35.736 106.276 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.3-109.304s-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.5-48.056 54.704-83.792 106.28-83.792zM683.548 437.144c51.572 0 94.776 35.736 106.272 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.296-109.304-60.368 0-109.304 48.936-109.304 109.304 0 8.788 1.064 17.324 3.024 25.512 11.496-48.056 54.7-83.792 106.28-83.792z" fill="#6E6E96" opacity=".2" p-id="5585"></path>
+            <path d="M614 775.264h36v104h-36zM374 775.264h36v104h-36zM497.84 775.264h36v104h-36zM497.84 154h36v115.052h-36z" fill="#6E6E96" p-id="5586"></path>
+            <path d="M512 104m-78 0a78 78 0 1 0 156 0 78 78 0 1 0-156 0Z" fill="#F0F0FF" p-id="5587"></path>
+            <path d="M512 200c-52.936 0-96-43.064-96-96s43.064-96 96-96c52.932 0 96 43.064 96 96s-43.068 96-96 96z m0-156c-33.084 0-60 26.916-60 60s26.916 60 60 60 60-26.916 60-60-26.916-60-60-60z" fill="#6E6E96" p-id="5588"></path>
+            <path d="M285.612 466h54V520h-54z" fill="#FFFFFF" opacity=".6" p-id="5589"></path>
+            <path d="M365.612 534h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5590"></path>
+            <path d="M627 474h54V528h-54z" fill="#FFFFFF" opacity=".6" p-id="5591"></path>
+            <path d="M707 542h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5592"></path>
+        </svg>
+    </div>
+    <span class="ai-trigger-text">小智</span>
+</button>
+
+<style>
+/* AI助手侧边栏样式 */
+.ai-assistant-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 100%;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ai-assistant-sidebar.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+.ai-sidebar-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+.ai-assistant-sidebar.active .ai-sidebar-content {
+    transform: translateX(0);
+}
+
+/* 响应式效果 - 当侧边栏打开时压缩主内容 */
+body.ai-sidebar-open {
+    overflow: hidden;
+}
+
+body.ai-sidebar-open .layout {
+    transform: translateX(-300px);
+    transition: transform 0.3s ease;
+}
+
+/* 适配岗位创建界面 - 压缩主内容区域 */
+body.ai-sidebar-open .step-bar,
+body.ai-sidebar-open .main-title,
+body.ai-sidebar-open .main-subtitle,
+body.ai-sidebar-open .job-main {
+    transform: translateX(-300px);
+    transition: transform 0.3s ease;
+}
+
+/* 侧边栏头部 */
+.ai-sidebar-header {
+    padding: 24px;
+    border-bottom: 1px solid #e6f4ea;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #f8fffe 0%, #f0f9f2 100%);
+}
+
+.ai-assistant-title {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #357a50;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ai-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+    color: #357a50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 头部控制区域 */
+.ai-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 形态切换滑块 */
+.ai-mode-slider {
+    position: relative;
+    width: 120px;
+    height: 36px;
+}
+
+.ai-slider-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #e6f4ea;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.ai-slider-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 56px;
+    height: 32px;
+    background: #357a50;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 4px rgba(53, 122, 80, 0.2);
+}
+
+.ai-slider-labels {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+}
+
+.ai-slider-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    user-select: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ai-slider-label[data-mode="chat"] {
+    left: 16px;
+}
+
+.ai-slider-label[data-mode="avatar"] {
+    left: 72px;
+}
+
+.ai-slider-label.active {
+    color: #fff;
+}
+
+.ai-slider-label:not(.active) {
+    color: #666;
+}
+
+.ai-slider-label:hover:not(.active) {
+    color: #357a50;
+}
+
+.ai-sidebar-close {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-sidebar-close:hover {
+    background: #f5f5f5;
+    color: #357a50;
+}
+
+/* 侧边栏主体 */
+.ai-sidebar-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 模式容器 */
+.ai-mode-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 聊天容器 */
+.ai-chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ai-chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.ai-chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb {
+    background-color: #b7e2c6;
+    border-radius: 3px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb:hover {
+    background-color: #357a50;
+}
+
+/* 消息样式 */
+.ai-message {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.ai-message-assistant {
+    flex-direction: row;
+}
+
+.ai-message-user {
+    flex-direction: row-reverse;
+}
+
+.ai-message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e6f4ea;
+    color: #357a50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ai-message-user .ai-message-avatar {
+    background: #357a50;
+    color: #fff;
+}
+
+.ai-message-content {
+    max-width: 280px;
+    margin: 0 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ai-message-assistant .ai-message-content {
+    background: #f8f9fa;
+    color: #333;
+    border-bottom-left-radius: 4px;
+}
+
+.ai-message-user .ai-message-content {
+    background: #357a50;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.ai-message-content p {
+    margin: 0 0 8px 0;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+.ai-message-content p:last-child {
+    margin-bottom: 0;
+}
+
+.ai-message-content ul {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.ai-message-content li {
+    margin-bottom: 4px;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+/* 确保所有文本内容都能正确换行 */
+.ai-message-content *,
+.ai-typing-content * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* 特殊处理图片URL和长链接 */
+.ai-message-content img,
+.ai-typing-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+/* 输入区域 */
+.ai-chat-input-container {
+    padding: 20px;
+    border-top: 1px solid #e6f4ea;
+    background: #fff;
+}
+
+.ai-chat-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    border: 2px solid #e6f4ea;
+    border-radius: 12px;
+    padding: 8px;
+    transition: border-color 0.2s ease;
+    gap: 8px;
+}
+
+.ai-chat-input-wrapper:focus-within {
+    border-color: #357a50;
+}
+
+.ai-chat-input {
+    flex: 1;
+    border: none;
+    background: none;
+    outline: none;
+    resize: none;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 8px 12px;
+    max-height: 120px;
+    min-height: 20px;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    vertical-align: middle;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ai-chat-input::placeholder {
+    color: #999;
+}
+
+.ai-chat-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ai-chat-voice {
+    background: #6c757d;
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.ai-chat-voice:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.ai-chat-voice.recording {
+    background: #dc3545;
+    animation: pulse 1.5s infinite;
+}
+
+.ai-chat-voice.recording:hover {
+    background: #c82333;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.ai-chat-send {
+    background: #357a50;
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.ai-chat-send:hover {
+    background: #285c3c;
+    transform: translateY(-1px);
+}
+
+.ai-chat-send:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* AI助手触发按钮 */
+.ai-assistant-trigger {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #357a50 0%, #4a9d63 100%);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(53, 122, 80, 0.3);
+    transition: all 0.3s ease;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.ai-assistant-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(53, 122, 80, 0.4);
+    background: linear-gradient(135deg, #285c3c 0%, #357a50 100%);
+}
+
+.ai-trigger-icon {
+    transition: transform 0.3s ease;
+    margin-bottom: 4px;
+}
+
+.ai-trigger-text {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.3s ease;
+    text-align: center;
+    line-height: 1;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ai-assistant-trigger:hover .ai-trigger-icon {
+    transform: translateY(-1px);
+}
+
+.ai-assistant-trigger:hover .ai-trigger-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 桌面端专用设计 - 无需响应式 */
+
+/* 动画效果 */
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-message {
+    animation: messageSlideIn 0.3s ease;
+}
+
+/* 加载动画 */
+.ai-message-loading {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+}
+
+.ai-loading-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.ai-loading-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #357a50;
+    animation: loadingDot 1.4s ease-in-out infinite both;
+}
+
+.ai-loading-dot:nth-child(1) { animation-delay: -0.32s; }
+.ai-loading-dot:nth-child(2) { animation-delay: -0.16s; }
+.ai-loading-dot:nth-child(3) { animation-delay: 0; }
+
+@keyframes loadingDot {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 打字机效果和Markdown渲染样式 */
+.ai-typing-content {
+    position: relative;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.ai-typing-content::after {
+    content: '|';
+    color: #357a50;
+    animation: typingCursor 1s infinite;
+    font-weight: bold;
+}
+
+@keyframes typingCursor {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* 完成打字后隐藏光标 */
+.ai-typing-content.typing-complete::after {
+    display: none;
+}
+
+/* Markdown内容样式 */
+.ai-typing-content h1,
+.ai-typing-content h2,
+.ai-typing-content h3,
+.ai-typing-content h4,
+.ai-typing-content h5,
+.ai-typing-content h6 {
+    color: #357a50;
+    margin: 16px 0 8px 0;
+    font-weight: 600;
+}
+
+.ai-typing-content h1 { font-size: 1.5em; }
+.ai-typing-content h2 { font-size: 1.3em; }
+.ai-typing-content h3 { font-size: 1.1em; }
+
+.ai-typing-content p {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.ai-typing-content ul,
+.ai-typing-content ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.ai-typing-content li {
+    margin: 4px 0;
+    line-height: 1.5;
+}
+
+.ai-typing-content strong {
+    font-weight: 600;
+    color: #2c5530;
+}
+
+.ai-typing-content em {
+    font-style: italic;
+    color: #4a6741;
+}
+
+.ai-typing-content code {
+    background: rgba(53, 122, 80, 0.1);
+    color: #357a50;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+.ai-typing-content pre {
+    background: rgba(53, 122, 80, 0.05);
+    border: 1px solid rgba(53, 122, 80, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+.ai-typing-content pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+.ai-typing-content blockquote {
+    border-left: 4px solid #357a50;
+    margin: 12px 0;
+    padding: 8px 16px;
+    background: rgba(53, 122, 80, 0.05);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+}
+
+.ai-typing-content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 0.9em;
+}
+
+.ai-typing-content th,
+.ai-typing-content td {
+    border: 1px solid rgba(53, 122, 80, 0.2);
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.ai-typing-content th {
+    background: rgba(53, 122, 80, 0.1);
+    font-weight: 600;
+    color: #357a50;
+}
+
+.ai-typing-content a {
+    color: #357a50;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+.ai-typing-content a:hover {
+    border-bottom-color: #357a50;
+}
+
+/* 流式传输动画效果 */
+.ai-message-assistant .ai-typing-content {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .ai-typing-content {
+        font-size: 14px;
+    }
+    
+    .ai-typing-content h1 { font-size: 1.3em; }
+    .ai-typing-content h2 { font-size: 1.2em; }
+    .ai-typing-content h3 { font-size: 1.1em; }
+    
+    .ai-typing-content pre,
+    .ai-typing-content code {
+        font-size: 0.8em;
+    }
+}
+
+/* AI虚拟人模式样式 */
+.ai-avatar-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 虚拟人显示区域 */
+.ai-avatar-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #f8fffe 0%, #f0f9f2 100%);
+    position: relative;
+}
+
+.ai-avatar-video-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-avatar-placeholder {
+    text-align: center;
+    color: #357a50;
+}
+
+.ai-avatar-icon {
+    margin-bottom: 16px;
+    opacity: 0.8;
+}
+
+.ai-avatar-status {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: #357a50;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ai-avatar-subtitle {
+    font-size: 14px;
+    margin: 0;
+    color: #666;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ai-avatar-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* 讯飞虚拟人视频容器 */
+.ai-avatar-video-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ai-avatar-video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* 虚拟人字幕显示 */
+.ai-avatar-subtitle-display {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+    z-index: 10;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ai-avatar-subtitle-display:not(:empty) {
+    opacity: 1;
+}
+
+/* 状态指示器颜色 */
+.ai-status-dot.connected {
+    background: #28a745;
+}
+
+.ai-status-dot.connecting {
+    background: #ffc107;
+    animation: connectingPulse 1s infinite;
+}
+
+.ai-status-dot.error {
+    background: #dc3545;
+}
+
+.ai-status-dot.idle {
+    background: #6c757d;
+}
+
+@keyframes connectingPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+/* 虚拟人状态栏 */
+.ai-avatar-status-bar {
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(53, 122, 80, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ai-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #28a745;
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.ai-status-text {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ai-avatar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-avatar-control-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-avatar-control-btn:hover {
+    background: rgba(53, 122, 80, 0.1);
+    color: #357a50;
+}
+
+/* 虚拟人交互区域 */
+.ai-avatar-interaction {
+    background: #fff;
+    border-top: 1px solid #e6f4ea;
+}
+
+/* 虚拟人控制行 */
+.ai-avatar-control-row {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid #e6f4ea;
+}
+
+/* 语音按钮容器 */
+.ai-avatar-voice-container {
+    display: flex;
+    align-items: center;
+}
+
+.ai-avatar-voice-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #357a50 0%, #28a745 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(53, 122, 80, 0.3);
+    gap: 8px;
+    font-size: 14px;
+    position: relative;
+    min-width: 140px;
+}
+
+/* 麦克风图标 */
+.ai-voice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* 语音波形可视化器（集成在按钮内） */
+.ai-voice-visualizer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.ai-voice-bars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 20px;
+}
+
+.ai-voice-bar {
+    width: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: height 0.1s ease;
+    height: 6px;
+}
+
+.ai-voice-visualizer.active .ai-voice-bar {
+    animation: voiceWave 1.2s infinite ease-in-out;
+}
+
+.ai-voice-visualizer.active .ai-voice-bar:nth-child(1) { animation-delay: 0s; }
+.ai-voice-visualizer.active .ai-voice-bar:nth-child(2) { animation-delay: 0.1s; }
+.ai-voice-visualizer.active .ai-voice-bar:nth-child(3) { animation-delay: 0.2s; }
+.ai-voice-visualizer.active .ai-voice-bar:nth-child(4) { animation-delay: 0.3s; }
+.ai-voice-visualizer.active .ai-voice-bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes voiceWave {
+    0%, 100% { height: 6px; }
+    50% { height: 16px; }
+}
+
+.ai-avatar-voice-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(53, 122, 80, 0.4);
+    background: linear-gradient(135deg, #2d6b42 0%, #228a3e 100%);
+}
+
+.ai-avatar-voice-main:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(53, 122, 80, 0.3);
+}
+
+.ai-avatar-voice-main.recording {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    animation: recordingPulse 1.5s infinite;
+}
+
+@keyframes recordingPulse {
+    0%, 100% { 
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    }
+    50% { 
+        box-shadow: 0 4px 20px rgba(220, 53, 69, 0.6);
+    }
+}
+
+.ai-voice-text {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ai-avatar-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ai-avatar-voice {
+    background: #6c757d;
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.ai-avatar-voice:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.ai-avatar-voice.recording {
+    background: #dc3545;
+    animation: pulse 1.5s infinite;
+}
+
+.ai-avatar-voice.recording:hover {
+    background: #c82333;
+}
+
+.ai-avatar-send {
+    background: #357a50;
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.ai-avatar-send:hover {
+    background: #285c3c;
+    transform: translateY(-1px);
+}
+
+.ai-avatar-send:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+</style>
+
+<script>
+// AI助手相关JavaScript函数
+function openAiAssistant() {
+    const sidebar = document.getElementById('aiAssistantSidebar');
+    const body = document.body;
+    
+    sidebar.classList.add('active');
+    body.classList.add('ai-sidebar-open');
+    
+    // 聚焦到输入框
+    setTimeout(() => {
+        const input = document.getElementById('aiChatInput');
+        if (input) {
+            input.focus();
+        }
+    }, 300);
+}
+
+function closeAiAssistant() {
+    const sidebar = document.getElementById('aiAssistantSidebar');
+    const body = document.body;
+    
+    sidebar.classList.remove('active');
+    body.classList.remove('ai-sidebar-open');
+}
+
+function handleAiInputKeydown(event) {
+    if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendAiMessage();
+    }
+}
+
+function autoResizeTextarea(textarea) {
+    textarea.style.height = 'auto';
+    textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+}
+
+// JavaScript版本的ai_assistant函数，支持流式传输
+async function aiAssistant(message, stream = true) {
+    const url = '/api/ai-assistant';
+    
+    // 构建请求数据
+    const data = {
+        "message": message,
+        "stream": stream
+    };
+    
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        if (stream) {
+            // 流式传输模式
+            return response.body.getReader();
+        } else {
+            // 非流式传输模式
+            const result = await response.json();
+            return result;
+        }
+    } catch (error) {
+        console.error('AI Assistant API调用失败:', error);
+        throw error;
+    }
+}
+
+// 处理流式响应数据
+async function processStreamResponse(reader, onChunk, onComplete, onError) {
+    const decoder = new TextDecoder();
+    let buffer = '';
+    
+    try {
+        while (true) {
+            const { done, value } = await reader.read();
+            
+            if (done) {
+                if (onComplete) onComplete();
+                break;
+            }
+            
+            // 解码数据
+            buffer += decoder.decode(value, { stream: true });
+            
+            // 按行分割数据
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || ''; // 保留最后一个不完整的行
+            
+            for (const line of lines) {
+                const trimmedLine = line.trim();
+                if (!trimmedLine) continue;
+                
+                // 处理SSE格式的数据
+                if (trimmedLine.startsWith('data: ')) {
+                    const dataStr = trimmedLine.substring(6);
+                    
+                    if (dataStr === '[DONE]') {
+                        if (onComplete) onComplete();
+                        return;
+                    }
+                    
+                    try {
+                        const jsonData = JSON.parse(dataStr);
+                        if (onChunk) onChunk(jsonData);
+                    } catch (parseError) {
+                        console.warn('JSON解析失败:', parseError, 'Data:', dataStr);
+                        // 如果JSON解析失败，直接传递原始数据
+                        if (onChunk) onChunk({ raw: dataStr });
+                    }
+                }
+            }
+        }
+    } catch (error) {
+        console.error('处理流式响应时出错:', error);
+        if (onError) onError(error);
+    }
+}
+
+// 实时Markdown解析和渲染
+function renderMarkdownRealtime(content, container) {
+    try {
+        if (typeof marked !== 'undefined') {
+            // 使用marked库解析Markdown
+            const htmlContent = marked.parse(content);
+            container.innerHTML = htmlContent;
+        } else {
+            // 简单的Markdown解析（备用方案）
+            let htmlContent = content
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                .replace(/\n/g, '<br>');
+            container.innerHTML = htmlContent;
+        }
+    } catch (error) {
+        console.error('Markdown解析错误:', error);
+        container.innerHTML = content.replace(/\n/g, '<br>');
+    }
+}
+
+// 新的sendAiMessage函数，支持流式传输和实时Markdown解析
+async function sendAiMessage() {
+    const input = document.getElementById('aiChatInput');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    // 添加用户消息
+    addAiMessage(message, 'user');
+    
+    // 清空输入框
+    input.value = '';
+    input.style.height = 'auto';
+    
+    // 创建AI助手消息容器
+    const messagesContainer = document.getElementById('aiChatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'ai-message ai-message-assistant';
+    
+    // 创建头像
+    const avatarDiv = document.createElement('div');
+    avatarDiv.className = 'ai-message-avatar';
+    avatarDiv.innerHTML = `
+        <svg t="1754247184578" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5575" width="20" height="20">
+            <path d="M28.668 582.4H114.8v36H28.668z" fill="#6E6E96" p-id="5576"></path>
+            <path d="M904.944 852.616c0 72.084-58.976 131.068-131.064 131.068H245.864c-72.088 0-131.068-58.98-131.068-131.068V401.92c0-72.088 58.98-131.068 131.068-131.068h528.02c72.084 0 131.064 58.98 131.064 131.068v450.696z" fill="#E2E2EA" p-id="5577"></path>
+            <path d="M830.064 298.644a125.788 125.788 0 0 1 14.58 58.816v436.492c0 69.812-57.124 126.936-126.94 126.936H206.324a125.736 125.736 0 0 1-58.816-14.576c21.3 40.404 63.74 68.12 112.364 68.12h511.38c69.82 0 126.94-57.12 126.94-126.936V411.012c-0.004-48.628-27.724-91.06-68.128-112.368z" fill="#6E6E96" opacity=".2" p-id="5578"></path>
+            <path d="M173.788 877.832V448.936c0-68.6 56.128-124.728 124.728-124.728h502.476c20.156 0 43.184 2.728 43.184 2.728-14.84-46.668-49.896-57.884-98.336-57.884H243.364c-68.6 0-124.728 56.128-124.728 124.728v428.892c0 48.444 14.7 78.928 61.956 95.532-8.588-16.892-6.804-20.22-6.804-40.372z" fill="#FFFFFF" p-id="5579"></path>
+            <path d="M773.884 1001.684H245.864c-82.196 0-149.068-66.872-149.068-149.068V401.92c0-82.196 66.872-149.068 149.068-149.068h528.02c82.196 0 149.072 66.872 149.072 149.068v450.688c-0.012 82.2-66.876 149.076-149.072 149.076zM245.864 288.856c-62.344 0-113.068 50.724-113.068 113.068v450.692c0 62.344 50.724 113.068 113.068 113.068h528.20c62.344 0 113.072-50.724 113.072-113.068V401.92c0-62.344-50.728-113.068-113.072-113.068l-528.20 0.004z" fill="#6E6E96" p-id="5580"></path>
+            <path d="M337.612 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5581"></path>
+            <path d="M337.612 647.532c-77.032 0-139.704-62.672-139.704-139.708 0-77.032 62.672-139.704 139.704-139.704 77.036 0 139.708 62.672 139.708 139.704 0 77.036-62.672 139.708-139.708 139.708z m0-243.408c-57.184 0-103.704 46.52-103.704 103.704s46.52 103.708 103.704 103.708c57.184 0 103.708-46.524 103.708-103.708s-46.524-103.704-103.708-103.704z" fill="#6E6E96" p-id="5582"></path>
+            <path d="M683.548 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5583"></path>
+            <path d="M683.548 647.532c-77.036 0-139.708-62.672-139.708-139.708 0-77.032 62.672-139.704 139.708-139.704 77.032 0 139.704 62.672 139.704 139.704-0.004 77.036-62.672 139.708-139.704 139.708z m0-243.408c-57.188 0-103.708 46.52-103.708 103.704s46.520 103.708 103.708 103.708c57.18 0 103.704-46.524 103.704-103.708s-46.524-103.704-103.704-103.704zM901.204 582.4h86.128v36h-86.128z" fill="#6E6E96" p-id="5584"></path>
+            <path d="M339.208 437.144c51.576 0 94.78 35.736 106.276 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.3-109.304s-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.5-48.056 54.704-83.792 106.28-83.792zM683.548 437.144c51.572 0 94.776 35.736 106.272 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.296-109.304-60.368 0-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.496-48.056 54.7-83.792 106.28-83.792z" fill="#6E6E96" opacity=".2" p-id="5585"></path>
+            <path d="M614 775.264h36v104h-36zM374 775.264h36v104h-36zM497.84 775.264h36v104h-36zM497.84 154h36v115.052h-36z" fill="#6E6E96" p-id="5586"></path>
+            <path d="M512 104m-78 0a78 78 0 1 0 156 0 78 78 0 1 0-156 0Z" fill="#F0F0FF" p-id="5587"></path>
+            <path d="M512 200c-52.936 0-96-43.064-96-96s43.064-96 96-96c52.932 0 96 43.064 96 96s-43.068 96-96 96z m0-156c-33.084 0-60 26.916-60 60s26.916 60 60 60 60-26.916 60-60-26.916-60-60-60z" fill="#6E6E96" p-id="5588"></path>
+            <path d="M285.612 466h54V520h-54z" fill="#FFFFFF" opacity=".6" p-id="5589"></path>
+            <path d="M365.612 534h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5590"></path>
+            <path d="M627 474h54V528h-54z" fill="#FFFFFF" opacity=".6" p-id="5591"></path>
+            <path d="M707 542h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5592"></path>
+        </svg>
+    `;
+    
+    // 创建内容容器
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'ai-message-content';
+    
+    // 创建打字机效果的容器
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'ai-typing-content';
+    contentDiv.appendChild(typingDiv);
+    
+    messageDiv.appendChild(avatarDiv);
+    messageDiv.appendChild(contentDiv);
+    messagesContainer.appendChild(messageDiv);
+    
+    // 滚动到底部
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    
+    // 累积的响应内容
+    let accumulatedContent = '';
+    
+    try {
+        // 调用AI助手API
+        const reader = await aiAssistant(message, true);
+        
+        // 处理流式响应
+        await processStreamResponse(
+            reader,
+            // onChunk: 处理每个数据块
+            (chunk) => {
+                if (chunk.choices && chunk.choices[0] && chunk.choices[0].delta) {
+                    const delta = chunk.choices[0].delta;
+                    if (delta.content) {
+                        accumulatedContent += delta.content;
+                        // 实时渲染Markdown
+                        renderMarkdownRealtime(accumulatedContent, typingDiv);
+                        // 滚动到底部
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    }
+                } else if (chunk.raw) {
+                    // 处理原始数据
+                    accumulatedContent += chunk.raw;
+                    renderMarkdownRealtime(accumulatedContent, typingDiv);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+            },
+            // onComplete: 完成时的回调
+             () => {
+                 console.log('AI响应完成');
+                 // 最终渲染
+                 renderMarkdownRealtime(accumulatedContent, typingDiv);
+                 // 移除打字机光标
+                 typingDiv.classList.add('typing-complete');
+             },
+            // onError: 错误处理
+             (error) => {
+                 console.error('流式响应处理错误:', error);
+                 typingDiv.innerHTML = '<p style="color: #e74c3c;">抱歉，AI助手暂时无法响应，请稍后重试。</p>';
+                 typingDiv.classList.add('typing-complete');
+             }
+        );
+        
+    } catch (error) {
+        console.error('AI助手调用失败:', error);
+        // 显示错误信息
+         typingDiv.innerHTML = '<p style="color: #e74c3c;">抱歉，AI助手暂时无法响应，请稍后重试。</p>';
+         typingDiv.classList.add('typing-complete');
+         
+         // 如果API调用失败，显示模拟响应
+         setTimeout(() => {
+             const fallbackResponses = [
+                 '# AI助手响应\n\n感谢您的问题！我正在为您分析相关内容。\n\n## 建议\n\n- 请确保网络连接正常\n- 稍后重试可能会有更好的效果\n- 如有紧急问题，请联系技术支持',
+                 '# 专业建议\n\n这是一个很好的问题。根据我的分析：\n\n## 主要观点\n\n1. **分析要点**：需要综合考虑多个因素\n2. **实施建议**：建议分步骤进行\n3. **注意事项**：请关注相关细节\n\n希望这些信息对您有帮助！',
+                 '# 智能分析\n\n我理解您的需求，让我为您提供一些专业建议：\n\n## 核心要点\n\n- **重点关注**：关键问题的识别和解决\n- **优化方向**：持续改进和完善\n- **预期效果**：达到理想的目标状态\n\n如需更详细的分析，请提供更多信息。'
+             ];
+             const randomResponse = fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)];
+             renderMarkdownRealtime(randomResponse, typingDiv);
+             typingDiv.classList.add('typing-complete');
+         }, 1000);
+    }
+}
+
+function addAiMessage(content, type) {
+    const messagesContainer = document.getElementById('aiChatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `ai-message ai-message-${type}`;
+    
+    const avatarDiv = document.createElement('div');
+    avatarDiv.className = 'ai-message-avatar';
+    
+    if (type === 'assistant') {
+        avatarDiv.innerHTML = `
+            <svg t="1754247184578" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5575" width="20" height="20">
+                <path d="M28.668 582.4H114.8v36H28.668z" fill="#6E6E96" p-id="5576"></path>
+                <path d="M904.944 852.616c0 72.084-58.976 131.068-131.064 131.068H245.864c-72.088 0-131.068-58.98-131.068-131.068V401.92c0-72.088 58.98-131.068 131.068-131.068h528.02c72.084 0 131.064 58.98 131.064 131.068v450.696z" fill="#E2E2EA" p-id="5577"></path>
+                <path d="M830.064 298.644a125.788 125.788 0 0 1 14.58 58.816v436.492c0 69.812-57.124 126.936-126.94 126.936H206.324a125.736 125.736 0 0 1-58.816-14.576c21.3 40.404 63.74 68.12 112.364 68.12h511.38c69.82 0 126.94-57.12 126.94-126.936V411.012c-0.004-48.628-27.724-91.06-68.128-112.368z" fill="#6E6E96" opacity=".2" p-id="5578"></path>
+                <path d="M173.788 877.832V448.936c0-68.6 56.128-124.728 124.728-124.728h502.476c20.156 0 43.184 2.728 43.184 2.728-14.84-46.668-49.896-57.884-98.336-57.884H243.364c-68.6 0-124.728 56.128-124.728 124.728v428.892c0 48.444 14.7 78.928 61.956 95.532-8.588-16.892-6.804-20.22-6.804-40.372z" fill="#FFFFFF" p-id="5579"></path>
+                <path d="M773.884 1001.684H245.864c-82.196 0-149.068-66.872-149.068-149.068V401.92c0-82.196 66.872-149.068 149.068-149.068h528.02c82.196 0 149.072 66.872 149.072 149.068v450.688c-0.012 82.2-66.876 149.076-149.072 149.076zM245.864 288.856c-62.344 0-113.068 50.724-113.068 113.068v450.692c0 62.344 50.724 113.068 113.068 113.068h528.02c62.344 0 113.072-50.724 113.072-113.068V401.92c0-62.344-50.728-113.068-113.072-113.068l-528.20 0.004z" fill="#6E6E96" p-id="5580"></path>
+                <path d="M337.612 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5581"></path>
+                <path d="M337.612 647.532c-77.032 0-139.704-62.672-139.704-139.708 0-77.032 62.672-139.704 139.704-139.704 77.036 0 139.708 62.672 139.708 139.704 0 77.036-62.672 139.708-139.708 139.708z m0-243.408c-57.184 0-103.704 46.52-103.704 103.704s46.52 103.708 103.704 103.708c57.184 0 103.708-46.524 103.708-103.708s-46.524-103.704-103.708-103.704z" fill="#6E6E96" p-id="5582"></path>
+                <path d="M683.548 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5583"></path>
+                <path d="M683.548 647.532c-77.036 0-139.708-62.672-139.708-139.708 0-77.032 62.672-139.704 139.708-139.704 77.032 0 139.704 62.672 139.704 139.704-0.004 77.036-62.672 139.708-139.704 139.708z m0-243.408c-57.188 0-103.708 46.52-103.708 103.704s46.520 103.708 103.708 103.708c57.18 0 103.704-46.524 103.704-103.708s-46.524-103.704-103.704-103.704zM901.204 582.4h86.128v36h-86.128z" fill="#6E6E96" p-id="5584"></path>
+                <path d="M339.208 437.144c51.576 0 94.78 35.736 106.276 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.3-109.304s-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.5-48.056 54.704-83.792 106.28-83.792zM683.548 437.144c51.572 0 94.776 35.736 106.272 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.296-109.304-60.368 0-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.496-48.056 54.7-83.792 106.28-83.792z" fill="#6E6E96" opacity=".2" p-id="5585"></path>
+                <path d="M614 775.264h36v104h-36zM374 775.264h36v104h-36zM497.84 775.264h36v104h-36zM497.84 154h36v115.052h-36z" fill="#6E6E96" p-id="5586"></path>
+                <path d="M512 104m-78 0a78 78 0 1 0 156 0 78 78 0 1 0-156 0Z" fill="#F0F0FF" p-id="5587"></path>
+                <path d="M512 200c-52.936 0-96-43.064-96-96s43.064-96 96-96c52.932 0 96 43.064 96 96s-43.068 96-96 96z m0-156c-33.084 0-60 26.916-60 60s26.916 60 60 60 60-26.916 60-60-26.916-60-60-60z" fill="#6E6E96" p-id="5588"></path>
+                <path d="M285.612 466h54V520h-54z" fill="#FFFFFF" opacity=".6" p-id="5589"></path>
+                <path d="M365.612 534h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5590"></path>
+                <path d="M627 474h54V528h-54z" fill="#FFFFFF" opacity=".6" p-id="5591"></path>
+                <path d="M707 542h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5592"></path>
+            </svg>
+        `;
+    } else {
+        avatarDiv.innerHTML = `
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="currentColor"/>
+            </svg>
+        `;
+    }
+    
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'ai-message-content';
+    contentDiv.innerHTML = `<p>${content}</p>`;
+    
+    messageDiv.appendChild(avatarDiv);
+    messageDiv.appendChild(contentDiv);
+    
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function showAiLoading() {
+    const messagesContainer = document.getElementById('aiChatMessages');
+    const loadingDiv = document.createElement('div');
+    loadingDiv.className = 'ai-message ai-message-assistant';
+    loadingDiv.id = 'aiLoadingMessage';
+    
+    loadingDiv.innerHTML = `
+        <div class="ai-message-avatar">
+            <svg t="1754247184578" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5575" width="20" height="20">
+                <path d="M28.668 582.4H114.8v36H28.668z" fill="#6E6E96" p-id="5576"></path>
+                <path d="M904.944 852.616c0 72.084-58.976 131.068-131.064 131.068H245.864c-72.088 0-131.068-58.98-131.068-131.068V401.92c0-72.088 58.98-131.068 131.068-131.068h528.02c72.084 0 131.064 58.98 131.064 131.068v450.696z" fill="#E2E2EA" p-id="5577"></path>
+                <path d="M830.064 298.644a125.788 125.788 0 0 1 14.58 58.816v436.492c0 69.812-57.124 126.936-126.94 126.936H206.324a125.736 125.736 0 0 1-58.816-14.576c21.3 40.404 63.74 68.12 112.364 68.12h511.38c69.82 0 126.94-57.12 126.94-126.936V411.012c-0.004-48.628-27.724-91.06-68.128-112.368z" fill="#6E6E96" opacity=".2" p-id="5578"></path>
+                <path d="M173.788 877.832V448.936c0-68.6 56.128-124.728 124.728-124.728h502.476c20.156 0 43.184 2.728 43.184 2.728-14.84-46.668-49.896-57.884-98.336-57.884H243.364c-68.6 0-124.728 56.128-124.728 124.728v428.892c0 48.444 14.7 78.928 61.956 95.532-8.588-16.892-6.804-20.22-6.804-40.372z" fill="#FFFFFF" p-id="5579"></path>
+                <path d="M773.884 1001.684H245.864c-82.196 0-149.068-66.872-149.068-149.068V401.92c0-82.196 66.872-149.068 149.068-149.068h528.02c82.196 0 149.072 66.872 149.072 149.068v450.688c-0.012 82.2-66.876 149.076-149.072 149.076zM245.864 288.856c-62.344 0-113.068 50.724-113.068 113.068v450.692c0 62.344 50.724 113.068 113.068 113.068h528.02c62.344 0 113.072-50.724 113.072-113.068V401.92c0-62.344-50.728-113.068-113.072-113.068l-528.20 0.004z" fill="#6E6E96" p-id="5580"></path>
+                <path d="M337.612 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5581"></path>
+                <path d="M337.612 647.532c-77.032 0-139.704-62.672-139.704-139.708 0-77.032 62.672-139.704 139.704-139.704 77.036 0 139.708 62.672 139.708 139.704 0 77.036-62.672 139.708-139.708 139.708z m0-243.408c-57.184 0-103.704 46.52-103.704 103.704s46.52 103.708 103.704 103.708c57.184 0 103.708-46.524 103.708-103.708s-46.524-103.704-103.708-103.704z" fill="#6E6E96" p-id="5582"></path>
+                <path d="M683.548 507.832m-121.704 0a121.704 121.704 0 1 0 243.408 0 121.704 121.704 0 1 0-243.408 0Z" fill="#94E5FF" p-id="5583"></path>
+                <path d="M683.548 647.532c-77.036 0-139.708-62.672-139.708-139.708 0-77.032 62.672-139.704 139.708-139.704 77.032 0 139.704 62.672 139.704 139.704-0.004 77.036-62.672 139.708-139.704 139.708z m0-243.408c-57.188 0-103.708 46.52-103.708 103.704s46.520 103.708 103.708 103.708c57.18 0 103.704-46.524 103.704-103.708s-46.524-103.704-103.704-103.704zM901.204 582.4h86.128v36h-86.128z" fill="#6E6E96" p-id="5584"></path>
+                <path d="M339.208 437.144c51.576 0 94.78 35.736 106.276 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.3-109.304s-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.5-48.056 54.704-83.792 106.28-83.792zM683.548 437.144c51.572 0 94.776 35.736 106.272 83.792a109.44 109.44 0 0 0 3.024-25.512c0-60.364-48.936-109.304-109.296-109.304-60.368 0-109.304 48.936-109.304 109.304c0 8.788 1.064 17.324 3.024 25.512 11.496-48.056 54.7-83.792 106.28-83.792z" fill="#6E6E96" opacity=".2" p-id="5585"></path>
+                <path d="M614 775.264h36v104h-36zM374 775.264h36v104h-36zM497.84 775.264h36v104h-36zM497.84 154h36v115.052h-36z" fill="#6E6E96" p-id="5586"></path>
+                <path d="M512 104m-78 0a78 78 0 1 0 156 0 78 78 0 1 0-156 0Z" fill="#F0F0FF" p-id="5587"></path>
+                <path d="M512 200c-52.936 0-96-43.064-96-96s43.064-96 96-96c52.932 0 96 43.064 96 96s-43.068 96-96 96z m0-156c-33.084 0-60 26.916-60 60s26.916 60 60 60 60-26.916 60-60-26.916-60-60-60z" fill="#6E6E96" p-id="5588"></path>
+                <path d="M285.612 466h54V520h-54z" fill="#FFFFFF" opacity=".6" p-id="5589"></path>
+                <path d="M365.612 534h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5590"></path>
+                <path d="M627 474h54V528h-54z" fill="#FFFFFF" opacity=".6" p-id="5591"></path>
+                <path d="M707 542h24v24h-24z" fill="#FFFFFF" opacity=".3" p-id="5592"></path>
+            </svg>
+        </div>
+        <div class="ai-message-content">
+            <div class="ai-message-loading">
+                <div class="ai-loading-dots">
+                    <div class="ai-loading-dot"></div>
+                    <div class="ai-loading-dot"></div>
+                    <div class="ai-loading-dot"></div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    messagesContainer.appendChild(loadingDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function hideAiLoading() {
+    const loadingMessage = document.getElementById('aiLoadingMessage');
+    if (loadingMessage) {
+        loadingMessage.remove();
+    }
+}
+
+// 语音输入相关变量
+let isRecording = false;
+let recognition = null;
+
+function toggleVoiceInput() {
+    const voiceButton = document.getElementById('aiVoiceButton');
+    const input = document.getElementById('aiChatInput');
+    
+    if (!isRecording) {
+        startVoiceRecording(voiceButton, input);
+    } else {
+        stopVoiceRecording(voiceButton);
+    }
+}
+
+function startVoiceRecording(button, input) {
+    // 检查浏览器是否支持语音识别
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert('您的浏览器不支持语音识别功能，请使用Chrome或其他支持的浏览器。');
+        return;
+    }
+    
+    try {
+        // 创建语音识别对象
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        
+        // 配置语音识别
+        recognition.lang = 'zh-CN'; // 设置为中文
+        recognition.continuous = false; // 不连续识别
+        recognition.interimResults = false; // 不显示中间结果
+        
+        // 开始录音
+        recognition.start();
+        isRecording = true;
+        
+        // 更新按钮状态
+        button.classList.add('recording');
+        button.title = '正在录音...点击停止';
+        
+        // 识别成功
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            input.value = transcript;
+            autoResizeTextarea(input);
+            stopVoiceRecording(button);
+        };
+        
+        // 识别错误
+        recognition.onerror = function(event) {
+            console.error('语音识别错误:', event.error);
+            let errorMessage = '语音识别失败';
+            switch(event.error) {
+                case 'no-speech':
+                    errorMessage = '未检测到语音，请重试';
+                    break;
+                case 'audio-capture':
+                    errorMessage = '无法访问麦克风，请检查权限';
+                    break;
+                case 'not-allowed':
+                    errorMessage = '麦克风权限被拒绝，请允许访问麦克风';
+                    break;
+                case 'network':
+                    errorMessage = '网络错误，请检查网络连接';
+                    break;
+            }
+            alert(errorMessage);
+            stopVoiceRecording(button);
+        };
+        
+        // 识别结束
+        recognition.onend = function() {
+            stopVoiceRecording(button);
+        };
+        
+    } catch (error) {
+        console.error('启动语音识别失败:', error);
+        alert('启动语音识别失败，请重试');
+        stopVoiceRecording(button);
+    }
+}
+
+function stopVoiceRecording(button) {
+    if (recognition) {
+        recognition.stop();
+        recognition = null;
+    }
+    
+    isRecording = false;
+    button.classList.remove('recording');
+    button.title = '语音输入';
+}
+
+// 键盘快捷键支持
+document.addEventListener('keydown', function(event) {
+    // Ctrl/Cmd + K 打开AI助手
+    if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
+        event.preventDefault();
+        const sidebar = document.getElementById('aiAssistantSidebar');
+        if (sidebar.classList.contains('active')) {
+            closeAiAssistant();
+        } else {
+            openAiAssistant();
+        }
+    }
+    
+    // ESC 关闭AI助手
+    if (event.key === 'Escape') {
+        const sidebar = document.getElementById('aiAssistantSidebar');
+        if (sidebar.classList.contains('active')) {
+            closeAiAssistant();
+        }
+    }
+});
+
+// AI模式切换功能 - 正确管理虚拟人实例生命周期
+function switchAiMode(mode) {
+    console.log('切换AI模式到:', mode);
+    
+    const chatMode = document.getElementById('aiChatMode');
+    const avatarMode = document.getElementById('aiAvatarMode');
+    const chatLabel = document.querySelector('.ai-slider-label[data-mode="chat"]');
+    const avatarLabel = document.querySelector('.ai-slider-label[data-mode="avatar"]');
+    const sliderThumb = document.getElementById('aiSliderThumb');
+
+    // 先处理虚拟人状态
+    if (mode === 'chat') {
+        // 切换到聊天模式时，完全销毁虚拟人实例
+        if (AvatarInstanceManager.isActive()) {
+            console.log('切换到聊天模式，销毁虚拟人实例');
+            AvatarInstanceManager.forceDestroy();
+            
+            // 重置UI状态
+            document.getElementById('aiAvatarPlaceholder').style.display = 'block';
+            document.getElementById('aiAvatarVideoWrapper').style.display = 'none';
+            document.getElementById('aiAvatarSubtitle').style.display = 'none';
+            updateAvatarStatus('已停止');
+        }
+        
+        // 切换UI到聊天模式
+        chatMode.style.display = 'flex';
+        avatarMode.style.display = 'none';
+        chatLabel.classList.add('active');
+        avatarLabel.classList.remove('active');
+        sliderThumb.style.transform = 'translateX(0)';
+        
+    } else if (mode === 'avatar') {
+        // 切换到虚拟人模式时，确保先清理旧实例
+        if (AvatarInstanceManager.isActive()) {
+            console.log('检测到已存在的虚拟人实例，先销毁');
+            AvatarInstanceManager.forceDestroy();
+        }
+        
+        // 切换UI到虚拟人模式
+        chatMode.style.display = 'none';
+        avatarMode.style.display = 'flex';
+        chatLabel.classList.remove('active');
+        avatarLabel.classList.add('active');
+        sliderThumb.style.transform = 'translateX(60px)';
+        
+        // 如果正在初始化，直接返回，防止并行初始化
+        if (isInitializing) {
+            console.log('虚拟人SDK初始化进行中，跳过本次切换');
+            return;
+        }
+        // 延迟初始化新的虚拟人实例，确保UI切换完成且旧实例完全销毁
+        setTimeout(async () => {
+            try {
+                const success = await initAvatarSDK();
+                if (success && checkAvatarConfig()) {
+                    // 如果配置完整，自动启动虚拟人
+                    await startAvatar();
+                } else {
+                    console.warn('虚拟人SDK配置不完整，请在avatarConfig中填入正确的配置信息');
+                    console.warn('需要配置: appId, apiKey, apiSecret, sceneId, avatar_id');
+                    updateAvatarStatus('配置不完整');
+                }
+            } catch (error) {
+                console.error('初始化虚拟人失败:', error);
+                updateAvatarStatus('初始化失败');
+            }
+        }, 200); // 增加延迟时间确保完全清理
+    }
+}
+
+// 初始化模式切换滑块事件
+document.addEventListener('DOMContentLoaded', function() {
+    const sliderLabels = document.querySelectorAll('.ai-slider-label');
+    sliderLabels.forEach(label => {
+        label.addEventListener('click', function() {
+            const mode = this.getAttribute('data-mode');
+            switchAiMode(mode);
+        });
+    });
+
+    // 默认显示聊天模式，但不初始化虚拟人
+    const chatMode = document.getElementById('aiChatMode');
+    const avatarMode = document.getElementById('aiAvatarMode');
+    const chatLabel = document.querySelector('.ai-slider-label[data-mode="chat"]');
+    const avatarLabel = document.querySelector('.ai-slider-label[data-mode="avatar"]');
+    const sliderThumb = document.querySelector('.ai-slider-thumb');
+    
+    // 只设置UI状态，不初始化虚拟人
+    chatMode.style.display = 'flex';
+    avatarMode.style.display = 'none';
+    chatLabel.classList.add('active');
+    avatarLabel.classList.remove('active');
+    sliderThumb.style.transform = 'translateX(0px)';
+    
+    console.log('页面加载完成，默认显示聊天模式');
+});
+
+// 页面卸载时清理虚拟人实例
+window.addEventListener('beforeunload', function() {
+    console.log('页面即将卸载，清理虚拟人实例...');
+    AvatarInstanceManager.forceDestroy();
+});
+
+// 页面隐藏时暂停虚拟人（可选）
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden && AvatarInstanceManager.isActive()) {
+        console.log('页面隐藏，暂停虚拟人...');
+        try {
+            const instance = AvatarInstanceManager.getInstance();
+            if (instance) {
+                instance.interrupt();
+            }
+        } catch (error) {
+            console.error('暂停虚拟人时出错:', error);
+        }
+    }
+});
+
+// AI虚拟人语音输入功能 - 修改为本地语音识别模式
+function toggleAvatarVoiceInput() {
+    const voiceButton = document.querySelector('.ai-avatar-voice-main');
+    const visualizer = document.getElementById('aiVoiceVisualizer');
+    const voiceIcon = document.getElementById('aiVoiceIcon');
+    const voiceText = document.querySelector('.ai-voice-text');
+    
+    if (!avatarInstance) {
+        console.error('虚拟人实例未初始化，无法使用语音功能');
+        alert('请先启动虚拟人后再使用语音功能');
+        return;
+    }
+    
+    if (voiceButton.classList.contains('recording')) {
+        // 停止录音 - 使用本地语音识别
+        stopLocalVoiceRecording();
+        stopAvatarVoiceRecording(voiceButton, visualizer, voiceIcon, voiceText);
+    } else {
+        // 开始录音 - 使用本地语音识别
+        if (startLocalVoiceRecording()) {
+            startAvatarVoiceRecording(voiceButton, visualizer, voiceIcon, voiceText);
+        }
+    }
+}
+
+function startAvatarVoiceRecording(button, visualizer, voiceIcon, textElement) {
+    // 只处理UI状态，实际录音由虚拟人SDK处理
+    try {
+        isRecording = true;
+        
+        // 更新按钮状态和显示
+        button.classList.add('recording');
+        textElement.textContent = '正在录音...';
+        
+        // 隐藏麦克风图标，显示波形可视化器
+        voiceIcon.style.display = 'none';
+        visualizer.style.display = 'flex';
+        visualizer.classList.add('active');
+        
+        console.log('语音录音UI状态已更新');
+        
+    } catch (error) {
+        console.error('更新录音UI状态失败:', error);
+    }
+}
+
+function stopAvatarVoiceRecording(button, visualizer, voiceIcon, textElement) {
+    // 只处理UI状态，实际录音停止由虚拟人SDK处理
+    try {
+        isRecording = false;
+        button.classList.remove('recording');
+        textElement.textContent = '语音对话';
+        
+        // 显示麦克风图标，隐藏波形可视化器
+        voiceIcon.style.display = 'flex';
+        visualizer.style.display = 'none';
+        visualizer.classList.remove('active');
+        
+        console.log('语音录音UI状态已重置');
+        
+    } catch (error) {
+        console.error('重置录音UI状态失败:', error);
+    }
+}
+
+// processAvatarVoiceMessage函数已删除，语音处理现在由本地语音识别处理
+
+// 本地语音识别相关变量
+let localRecognition = null;
+let isLocalRecording = false;
+
+// 初始化本地语音识别
+function initLocalSpeechRecognition() {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        console.error('浏览器不支持语音识别功能');
+        return false;
+    }
+    
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    localRecognition = new SpeechRecognition();
+    
+    // 配置语音识别
+    localRecognition.continuous = false;        // 不连续识别
+    localRecognition.interimResults = false;    // 不返回中间结果
+    localRecognition.lang = 'zh-CN';           // 中文识别
+    localRecognition.maxAlternatives = 1;       // 最多返回1个结果
+    
+    // 识别结果事件
+    localRecognition.onresult = function(event) {
+        const result = event.results[0][0].transcript;
+        console.log('本地语音识别结果:', result);
+        
+        // 显示识别结果
+        updateSubtitle(`用户: ${result}`);
+        
+        // 调用第三方大模型处理
+        handleUserVoiceInputWithCoze(result);
+    };
+    
+    // 识别开始事件
+    localRecognition.onstart = function() {
+        console.log('本地语音识别开始');
+        isLocalRecording = true;
+        updateAvatarStatus('录音中');
+    };
+    
+    // 识别结束事件
+    localRecognition.onend = function() {
+        console.log('本地语音识别结束');
+        isLocalRecording = false;
+        updateAvatarStatus('处理中');
+        
+        // 更新UI状态
+        const voiceButton = document.querySelector('.ai-avatar-voice-main');
+        const visualizer = document.getElementById('aiVoiceVisualizer');
+        const voiceIcon = document.getElementById('aiVoiceIcon');
+        const voiceText = document.querySelector('.ai-voice-text');
+        
+        if (voiceButton) {
+            stopAvatarVoiceRecording(voiceButton, visualizer, voiceIcon, voiceText);
+        }
+    };
+    
+    // 识别错误事件
+    localRecognition.onerror = function(event) {
+        console.error('本地语音识别错误:', event.error);
+        isLocalRecording = false;
+        updateAvatarStatus('识别失败');
+        
+        // 更新UI状态
+        const voiceButton = document.querySelector('.ai-avatar-voice-main');
+        const visualizer = document.getElementById('aiVoiceVisualizer');
+        const voiceIcon = document.getElementById('aiVoiceIcon');
+        const voiceText = document.querySelector('.ai-voice-text');
+        
+        if (voiceButton) {
+            stopAvatarVoiceRecording(voiceButton, visualizer, voiceIcon, voiceText);
+        }
+        
+        // 显示错误信息
+        let errorMessage = '语音识别失败';
+        switch(event.error) {
+            case 'no-speech':
+                errorMessage = '未检测到语音，请重试';
+                break;
+            case 'audio-capture':
+                errorMessage = '无法访问麦克风，请检查权限';
+                break;
+            case 'not-allowed':
+                errorMessage = '麦克风权限被拒绝';
+                break;
+            case 'network':
+                errorMessage = '网络错误，请检查网络连接';
+                break;
+        }
+        updateSubtitle(errorMessage);
+    };
+    
+    console.log('本地语音识别初始化成功');
+    return true;
+}
+
+// 开始本地语音识别
+function startLocalVoiceRecording() {
+    if (!localRecognition) {
+        if (!initLocalSpeechRecognition()) {
+            alert('您的浏览器不支持语音识别功能，请使用Chrome或Edge浏览器');
+            return false;
+        }
+    }
+    
+    try {
+        localRecognition.start();
+        console.log('开始本地语音识别');
+        return true;
+    } catch (error) {
+        console.error('启动本地语音识别失败:', error);
+        return false;
+    }
+}
+
+// 停止本地语音识别
+function stopLocalVoiceRecording() {
+    if (localRecognition && isLocalRecording) {
+        try {
+            localRecognition.stop();
+            console.log('停止本地语音识别');
+        } catch (error) {
+            console.error('停止本地语音识别失败:', error);
+        }
+    }
+}
+
+// 使用Coze API处理用户语音输入
+async function handleUserVoiceInputWithCoze(userText) {
+    try {
+        console.log('使用Coze处理用户语音输入:', userText);
+        
+        // 显示用户输入
+        updateSubtitle(`用户: ${userText}`);
+        updateAvatarStatus('AI思考中...');
+        
+        // 检查是否是岗位创建相关的指令
+        if (isJobCreationRequest(userText)) {
+            console.log('检测到岗位创建请求，直接回复并准备跳转');
+            const jumpResponse = "好的，即将为您跳转到岗位创建界面";
+            
+            if (avatarInstance) {
+                // 使用虚拟人播放回复
+                console.log('设置跳转标记，等待虚拟人说完话');
+                window.pendingJobCreationJump = true;
+                
+                await avatarInstance.writeText(jumpResponse, {
+                    nlp: false  // 关闭nlp语义理解
+                });
+                
+                // 显示AI回复字幕
+                updateSubtitle(`小智: ${jumpResponse}`);
+                updateAvatarStatus('播放中');
+            } else {
+                // 如果虚拟人实例不存在，直接跳转
+                console.log('虚拟人实例不存在，直接跳转');
+                jumpToJobCreation();
+            }
+            return;
+        }
+        
+        // 检查是否是岗位选择相关的指令
+        if (isJobSelectionRequest(userText)) {
+            console.log('检测到岗位选择请求');
+            const jobType = extractJobType(userText);
+            
+            if (jobType) {
+                console.log('提取到岗位类型:', jobType);
+                
+                // 检查当前是否在岗位创建页面
+                if (window.location.pathname.includes('/job/create')) {
+                    // 在岗位创建页面，直接执行选择操作
+                    const selectionResponse = `好的，正在为您选择${jobType}岗位`;
+                    
+                    if (avatarInstance) {
+                        // 使用虚拟人播放回复
+                        console.log('设置岗位选择标记，等待虚拟人说完话');
+                        window.pendingJobSelection = {
+                            jobType: jobType,
+                            response: selectionResponse
+                        };
+                        
+                        await avatarInstance.writeText(selectionResponse, {
+                            nlp: false  // 关闭nlp语义理解
+                        });
+                        
+                        // 显示AI回复字幕
+                        updateSubtitle(`小智: ${selectionResponse}`);
+                        updateAvatarStatus('播放中');
+                    } else {
+                        // 如果虚拟人实例不存在，直接执行选择
+                        console.log('虚拟人实例不存在，直接执行岗位选择');
+                        autoSelectJobType(jobType);
+                    }
+                } else {
+                    // 不在岗位创建页面，先跳转再选择
+                    const jumpAndSelectResponse = `好的，即将为您跳转到岗位创建界面并选择${jobType}岗位`;
+                    
+                    if (avatarInstance) {
+                        // 使用虚拟人播放回复
+                        console.log('设置跳转并选择标记，等待虚拟人说完话');
+                        window.pendingJobCreationJump = true;
+                        window.pendingJobSelectionAfterJump = jobType;
+                        
+                        await avatarInstance.writeText(jumpAndSelectResponse, {
+                            nlp: false  // 关闭nlp语义理解
+                        });
+                        
+                        // 显示AI回复字幕
+                        updateSubtitle(`小智: ${jumpAndSelectResponse}`);
+                        updateAvatarStatus('播放中');
+                    } else {
+                        // 如果虚拟人实例不存在，直接跳转
+                        console.log('虚拟人实例不存在，直接跳转并准备选择');
+                        window.pendingJobSelectionAfterJump = jobType;
+                        jumpToJobCreation();
+                    }
+                }
+                return;
+            } else {
+                console.log('未能提取到有效的岗位类型');
+            }
+        }
+        
+        // 调用Coze API获取回复
+        const aiResponse = await getCozeResponse(userText);
+        console.log('Coze AI回复:', aiResponse);
+        
+        if (aiResponse && avatarInstance) {
+            // 使用虚拟人播放AI回复，关闭nlp功能
+            await avatarInstance.writeText(aiResponse, {
+                nlp: false  // 关闭nlp语义理解
+            });
+            
+            // 显示AI回复字幕
+            updateSubtitle(`小智: ${aiResponse}`);
+            updateAvatarStatus('播放中');
+        }
+        
+    } catch (error) {
+        console.error('处理用户语音输入失败:', error);
+        updateAvatarStatus('处理失败');
+        updateSubtitle('抱歉，我现在无法理解您的问题，请稍后再试。');
+    }
+}
+
+// 调用Coze API获取回复
+async function getCozeResponse(userInput) {
+    try {
+        // 使用后端服务调用Coze API
+        const response = await fetch('/api/coze-chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                message: userInput
+            })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            console.log('后端Coze API响应:', data);
+            
+            // 根据后端API的响应格式提取回复内容
+            if (data.success && data.reply) {
+                return data.reply;
+            } else if (data.reply) {
+                return data.reply;
+            } else {
+                return data.error || '我收到了您的消息，但暂时无法给出合适的回复。';
+            }
+        } else {
+            console.error('后端Coze API调用失败:', response.status, response.statusText);
+            throw new Error(`后端Coze API调用失败: ${response.status}`);
+        }
+    } catch (error) {
+        console.error('调用后端Coze API失败:', error);
+        
+        // 如果后端Coze API失败，使用备用的本地AI接口
+        try {
+            const fallbackResponse = await fetch('/api/ai-assistant', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: userInput,
+                    stream: false
+                })
+            });
+            
+            if (fallbackResponse.ok) {
+                const fallbackData = await fallbackResponse.json();
+                // 根据base_api.py的响应格式处理
+                if (fallbackData.success && fallbackData.data) {
+                    // 从星火API响应中提取内容
+                    return fallbackData.data.choices?.[0]?.message?.content || 
+                           fallbackData.data.content || 
+                           '我收到了您的消息，正在处理中...';
+                } else {
+                    return fallbackData.error || '抱歉，我现在无法回答您的问题。';
+                }
+            }
+        } catch (fallbackError) {
+            console.error('备用AI接口也失败:', fallbackError);
+        }
+        
+        return '抱歉，我现在无法回答您的问题，请稍后再试。';
+    }
+}
+
+// 讯飞虚拟人SDK相关代码 - 全局实例管理
+let avatarInstance = null;
+let isInitializing = false; // 防止并发初始化
+
+// 全局实例管理器 - 确保单例模式
+const AvatarInstanceManager = {
+    // 强制销毁所有可能的实例
+    forceDestroy() {
+        console.log('强制销毁所有虚拟人实例...');
+        if (avatarInstance) {
+            try {
+                avatarInstance.removeAllListeners();
+                avatarInstance.stop();
+                avatarInstance.destroy();
+            } catch (error) {
+                console.error('强制销毁实例时出错:', error);
+            }
+            avatarInstance = null;
+        }
+        isInitializing = false;
+        console.log('实例销毁完成');
+    },
+    
+    // 检查实例状态
+    isActive() {
+        return avatarInstance !== null;
+    },
+    
+    // 获取实例
+    getInstance() {
+        return avatarInstance;
+    }
+};
+
+// SDK配置信息 - 请填入您的讯飞开放平台配置
+const avatarConfig = {
+    serverUrl: 'wss://avatar.cn-huadong-1.xf-yun.com/v1/interact',
+    appId: 'ba7410f6',           // 请替换为您的appId
+    apiKey: '6ad70c8786f806708b466e2d4f76f1bd',         // 请替换为您的apiKey  
+    apiSecret: 'N2YyNDUyZWI5M2ZhZTg0NTlkNWJiMTA0',   // 请替换为您的apiSecret
+    sceneId: '200856519569444864',        // 请替换为您的sceneId（场景ID）
+    avatar_id: '138805001',          // 请替换为您的avatar_id（虚拟人形象ID）
+    // SDK初始化参数
+    useInlinePlayer: true,       // 使用内联播放器
+    binaryData: false           // 是否使用二进制数据
+};
+
+// 全双工配置参数 - 修改为关闭全双工模式
+const duplexConfig = {
+    // 语音识别配置
+    asr: {
+        language: 'zh_cn',          // 语言设置
+        domain: 'iat',              // 识别领域
+        accent: 'mandarin',         // 方言
+        sample_rate: 16000,         // 采样率
+        encoding: 'raw',            // 编码格式
+        channels: 1,                // 声道数
+        bit_depth: 16,              // 位深度
+        vad_eos: 3000,              // 静音检测超时时间(ms)
+        vad_bos: 5000,              // 前端点检测超时时间(ms)
+        result_type: 'complete',     // 结果类型
+        result_encoding: 'utf8'      // 结果编码
+    },
+    // 语音合成配置
+    tts: {
+        vcn: 'x4_lingxiaoying_assist',  // 发音人
+        speed: 50,                      // 语速 (0-100)
+        volume: 50,                     // 音量 (0-100)
+        pitch: 50,                      // 音调 (0-100)
+        engine_type: 'intp65',          // 合成引擎
+        text_type: 'text',              // 文本类型
+        sample_rate: 16000,             // 采样率
+        channels: 1,                    // 声道数
+        bit_depth: 16,                  // 位深度
+        frame_size: 1280,               // 音频帧大小
+        rdn: '2',                       // 数字读法
+        // 新增参数，与App.tsx保持一致
+        audio_format: 1,                // 音频格式 (16k采样率)
+        tte: 'UTF8',                    // 文本编码
+        auf: 'audio/L16;rate=16000',    // 音频格式
+        aue: 'raw'                      // 音频编码
+    },
+    // 全双工模式配置 - 关闭全双工模式
+    duplex: {
+        enable: false,              // 关闭全双工
+        vad_enable: false,          // 关闭VAD
+        vad_eos: 1500,              // VAD静音检测时间
+        interrupt_enable: false,     // 关闭打断功能
+        interrupt_threshold: 0.5,    // 打断阈值
+        auto_start_record: false,    // 关闭自动开始录音
+        max_record_time: 60000,      // 最大录音时间(ms)
+        silence_time: 1000           // 静音时间阈值(ms)
+    }
+};
+
+// 初始化讯飞虚拟人SDK
+async function initAvatarSDK() {
+    try {
+        // 防止并发初始化
+        if (isInitializing) {
+            console.warn('虚拟人SDK正在初始化中，请等待...');
+            return false;
+        }
+        
+        // 检查是否已经初始化，避免重复创建实例
+        if (isInitializing) {
+            console.warn('虚拟人SDK正在初始化，请稍候...');
+            return false;
+        }
+        // 检查是否已经初始化，避免重复创建实例
+        if (AvatarInstanceManager.isActive()) {
+            console.warn('虚拟人SDK已经初始化，请勿重复初始化');
+            return true;
+        }
+        
+        isInitializing = true;
+        console.log('开始初始化虚拟人SDK...');
+        
+        // 先强制清理任何可能存在的实例
+        AvatarInstanceManager.forceDestroy();
+        
+        // 动态导入SDK
+        const AvatarPlatform = await import('/static/avatar-sdk/index.js');
+        
+        // 创建虚拟人实例
+        avatarInstance = new AvatarPlatform.default({
+            logLevel: 2, // info级别日志
+            useInlinePlayer: avatarConfig.useInlinePlayer,
+            binaryData: avatarConfig.binaryData
+        });
+        
+        // 绑定SDK事件监听
+        bindAvatarEvents();
+        
+        // 设置API信息
+        avatarInstance.setApiInfo(avatarConfig);
+        
+        // 注意：全局参数将在startAvatar函数中设置，这里只做基础初始化
+        
+        isInitializing = false;
+        console.log('讯飞虚拟人SDK初始化成功');
+        return true;
+        
+    } catch (error) {
+        isInitializing = false;
+        console.error('讯飞虚拟人SDK初始化失败:', error);
+        return false;
+    }
+}
+
+// 绑定虚拟人SDK事件
+function bindAvatarEvents() {
+    if (!avatarInstance) return;
+    
+    // 移除所有现有监听器
+    avatarInstance.removeAllListeners();
+    
+    // 连接成功事件
+    avatarInstance.on('connected', (initResp) => {
+        console.log('虚拟人连接成功:', initResp);
+        updateAvatarStatus('已连接');
+    });
+    
+    // 流开始事件
+    avatarInstance.on('stream_start', () => {
+        console.log('虚拟人视频流开始');
+        updateAvatarStatus('播放中');
+    });
+    
+    // 断开连接事件
+    avatarInstance.on('disconnected', (error) => {
+        console.log('虚拟人连接断开:', error);
+        updateAvatarStatus('已断开');
+        if (error) {
+            console.error('连接断开错误:', error);
+        }
+    });
+    
+    // 字幕事件
+    avatarInstance.on('subtitle_info', (subtitleData) => {
+        console.log('虚拟人字幕:', subtitleData);
+        updateSubtitle(subtitleData?.text || '');
+    });
+    
+    // 错误事件
+    avatarInstance.on('error', (error) => {
+        console.error('虚拟人SDK错误:', error);
+        updateAvatarStatus('错误');
+    });
+    
+    // 动作开始事件
+    avatarInstance.on('action_start', (actionData) => {
+        console.log('虚拟人动作开始:', actionData);
+    });
+    
+    // 动作结束事件
+    avatarInstance.on('action_stop', (actionData) => {
+        console.log('虚拟人动作结束:', actionData);
+    });
+    
+    // 全双工相关事件监听
+    
+    // 录音开始事件
+    avatarInstance.on('record_start', () => {
+        console.log('录音开始');
+        updateAvatarStatus('录音中');
+        // 更新UI状态
+        const voiceButton = document.querySelector('.ai-avatar-voice');
+        if (voiceButton) {
+            voiceButton.classList.add('recording');
+        }
+    });
+    
+    // 录音结束事件
+    avatarInstance.on('record_stop', () => {
+        console.log('录音结束');
+        updateAvatarStatus('处理中');
+        // 更新UI状态
+        const voiceButton = document.querySelector('.ai-avatar-voice');
+        if (voiceButton) {
+            voiceButton.classList.remove('recording');
+        }
+    });
+    
+    // 语音识别结果事件
+    avatarInstance.on('asr_result', (asrData) => {
+        console.log('语音识别结果:', asrData);
+        if (asrData.text) {
+            // 显示识别的文本
+            updateSubtitle(`用户: ${asrData.text}`);
+            
+            // 如果是最终结果，可以进行后续处理
+            if (asrData.is_final) {
+                console.log('最终识别结果:', asrData.text);
+                // 这里可以调用AI对话接口处理用户输入
+                handleUserVoiceInput(asrData.text);
+            }
+        }
+    });
+    
+    // 语音合成开始事件
+    avatarInstance.on('frame_start', (frameData) => {
+        console.log('语音合成开始:', frameData);
+        updateAvatarStatus('播放中');
+    });
+    
+    // 语音合成结束事件
+    avatarInstance.on('frame_stop', (frameData) => {
+        console.log('语音合成结束:', frameData);
+        console.log('当前跳转标记状态:', window.pendingJobCreationJump);
+        console.log('当前岗位选择标记状态:', window.pendingJobSelection);
+        updateAvatarStatus('待机中');
+        
+        // 检查是否有待执行的岗位选择操作（在当前页面）
+        if (window.pendingJobSelection) {
+            console.log('虚拟人说话结束，执行岗位选择操作');
+            const jobSelection = window.pendingJobSelection;
+            window.pendingJobSelection = null;
+            
+            // 延迟一点时间再执行选择，确保用户能看到状态变化
+            setTimeout(() => {
+                console.log('开始执行岗位选择:', jobSelection.jobType);
+                autoSelectJobType(jobSelection.jobType);
+            }, 500);
+        }
+        // 检查是否有待执行的岗位创建跳转
+        else if (window.pendingJobCreationJump) {
+            console.log('虚拟人说话结束，执行岗位创建页面跳转');
+            window.pendingJobCreationJump = false;
+            // 延迟一点时间再跳转，确保用户能看到状态变化
+            setTimeout(() => {
+                console.log('开始执行跳转...');
+                jumpToJobCreation();
+            }, 500);
+        }
+    });
+    
+    // 打断事件
+    avatarInstance.on('interrupt', (interruptData) => {
+        console.log('虚拟人被打断:', interruptData);
+        updateAvatarStatus('被打断');
+    });
+    
+    // VAD检测事件
+    avatarInstance.on('vad_start', () => {
+        console.log('检测到语音开始');
+    });
+    
+    avatarInstance.on('vad_end', () => {
+        console.log('检测到语音结束');
+    });
+}
+
+// 启动虚拟人
+async function startAvatar() {
+    if (!avatarInstance) {
+        console.error('虚拟人实例未初始化');
+        return false;
+    }
+    
+    try {
+        updateAvatarStatus('连接中...');
+        
+        // 准备全局参数配置（严格按照IGlobalConfig接口定义）
+        const globalParams = {
+            // 推流配置
+            stream: {
+                protocol: 'xrtc',            // 推流格式
+                alpha: 0,                    // 透明通道关闭
+                bitrate: 1000000,            // 码率
+                fps: 25                      // 帧率
+            },
+            // 虚拟人配置
+            avatar: {
+                avatar_id: avatarConfig.avatar_id,  // 虚拟人形象ID
+                width: 800,                  // 流宽
+                height: 1552,                // 流高
+                scale: 1.0,                  // 缩放
+                move_h: 0,                   // 水平移动
+                move_v: 0,                   // 垂直移动
+                audio_format: 1              // 音频格式 (16k采样率)
+            },
+            // TTS配置
+            tts: {
+                vcn: duplexConfig.tts.vcn || 'xiaoyan',   // 音色
+                speed: duplexConfig.tts.speed || 50,       // 语速
+                pitch: duplexConfig.tts.pitch || 50,       // 音调
+                volume: duplexConfig.tts.volume || 100     // 音量
+            }
+        };
+        
+        // 可选配置项处理（参考App.tsx的处理逻辑）
+        
+        // 1. 添加交互模式配置
+        globalParams.avatar_dispatch = {
+            interactive_mode: 0,         // 追加模式
+            content_analysis: 0          // 关闭情感分析
+        };
+        
+        // 2. 添加字幕配置
+        globalParams.subtitle = {
+            subtitle: 1,                 // 启用服务端字幕
+            font_color: '#ffffff'        // 字体颜色
+        };
+        
+        // 3. 处理mask_region - 根据SDK定义应该是字符串格式
+        // globalParams.avatar.mask_region = '[0, 0, 720, 1280]'; // 注释掉，使用默认值
+        
+        // 4. 处理TTS配置 - 如果vcn为空则删除
+        if (!globalParams.tts.vcn) {
+            delete globalParams.tts.vcn;
+        }
+        
+        // 5. 处理字幕配置 - 如果subtitle为0则删除整个subtitle配置
+        if (!globalParams.subtitle?.subtitle) {
+            delete globalParams.subtitle;
+        }
+        
+        // 6. 背景配置（可选）- 根据WebSDK文档和App.tsx实现
+        // 支持三种类型：url（图片链接）、res_key（资源键值）、data（base64数据）
+        // 如果不需要自定义背景，可以注释掉整个background配置，使用原始训练背景
+        
+        // 示例1：使用URL链接的背景图片
+        // globalParams.background = {
+        //     type: 'url',
+        //     data: 'https://example.com/background.jpg'
+        // };
+        
+        // 示例2：使用交互平台上传的资源键值
+        globalParams.background = {
+            type: 'res_key',
+            data: '22SLM2teIw+aqR6Xsm2JbH6Ng310kDam2NiCY/RQ9n6s3nYJXloZWW1l64/g32vrn7d2lJQR7m9xD5EHYkVs17bMaKWvyRzFr4/o+gc6b13Krz79iZgqLBUD8cbgWW2AkYRbl4slN7Kqa27f6pqUbM3H5Lfr84rxeKW3Ouk4oqjRZ1ELVNiKFnDqoUxBB+OCI/idNCcM4mIzVtP0dGcPKFPj+IVmHnDo3rjkcqbOyNZI/O62vi0BSD5B7n2USxqPMRIoRLnaX9TIeek3k/n+7r3xBBfkSjXZgK/7nji87Mh/CGH2jFm1C3AB/QZidU+/Bm6fvF4/QVCeaBNGUeAqiYBkTt4ymtCLSCzOx2mogdg='  // 从交互平台-素材管理-背景中获取
+        };
+        
+        // 示例3：使用base64编码的图片数据
+        // globalParams.background = {
+        //     type: 'data',
+        //     data: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...'
+        // };
+        
+        // 默认配置：空背景数据，将使用原始训练背景
+        
+        
+        // 如果background.data为空，则删除background配置，使用默认训练背景
+        if (!globalParams.background?.data) {
+            delete globalParams.background;
+        }
+        
+        // 7. 音频输入配置（可选）
+        globalParams.audio = {
+            sample_rate: 16000,          // 采样率
+            channels: 1,                 // 声道数
+            bit_depth: 16                // 位深度
+        };
+        
+        console.log('准备设置全局参数:', globalParams);
+        
+        // 设置全局参数（必须在start之前调用）
+        avatarInstance.setGlobalParams(globalParams);
+        
+        console.log('全局参数设置完成');
+        
+        // 启动虚拟人（只传递wrapper参数）
+        await avatarInstance.start({
+            wrapper: document.getElementById('aiAvatarVideoWrapper')
+        });
+        
+        console.log('虚拟人启动成功');
+        
+        // 隐藏占位符，显示视频容器
+        document.getElementById('aiAvatarPlaceholder').style.display = 'none';
+        document.getElementById('aiAvatarVideoWrapper').style.display = 'block';
+        document.getElementById('aiAvatarSubtitle').style.display = 'block';
+        
+        updateAvatarStatus('已启动');
+        return true;
+        
+    } catch (error) {
+        console.error('虚拟人启动失败:', error);
+        updateAvatarStatus('启动失败');
+        return false;
+    }
+}
+
+// 停止虚拟人 - 根据WebSDK文档正确实现
+function stopAvatar() {
+    if (avatarInstance) {
+        try {
+            // 根据WebSDK文档，stop方法用于断开连接并停止拉流
+            avatarInstance.stop();
+            
+            // 显示占位符，隐藏视频容器
+            document.getElementById('aiAvatarPlaceholder').style.display = 'block';
+            document.getElementById('aiAvatarVideoWrapper').style.display = 'none';
+            document.getElementById('aiAvatarSubtitle').style.display = 'none';
+            
+            updateAvatarStatus('已停止');
+            console.log('虚拟人已停止');
+        } catch (error) {
+            console.error('停止虚拟人失败:', error);
+            updateAvatarStatus('停止失败');
+        }
+    }
+}
+
+// 更新虚拟人状态显示
+function updateAvatarStatus(status) {
+    const statusText = document.querySelector('.ai-status-text');
+    const statusDot = document.querySelector('.ai-status-dot');
+    
+    if (statusText) {
+        statusText.textContent = status;
+    }
+    
+    if (statusDot) {
+        // 根据状态更新指示器颜色
+        statusDot.className = 'ai-status-dot';
+        switch (status) {
+            case '已连接':
+            case '播放中':
+            case '已启动':
+                statusDot.classList.add('connected');
+                break;
+            case '连接中...':
+                statusDot.classList.add('connecting');
+                break;
+            case '错误':
+            case '启动失败':
+                statusDot.classList.add('error');
+                break;
+            default:
+                statusDot.classList.add('idle');
+        }
+    }
+}
+
+// 更新字幕显示
+function updateSubtitle(text) {
+    const subtitleElement = document.getElementById('aiAvatarSubtitle');
+    if (subtitleElement) {
+        subtitleElement.textContent = text;
+        
+        // 如果有文本，显示字幕；否则隐藏
+        if (text.trim()) {
+            subtitleElement.style.opacity = '1';
+            // 3秒后自动隐藏字幕
+            setTimeout(() => {
+                subtitleElement.style.opacity = '0';
+            }, 3000);
+        }
+    }
+}
+
+
+
+// 页面卸载时清理资源
+window.addEventListener('beforeunload', () => {
+    destroyAvatarInstance();
+});
+
+// 处理用户语音输入 - 全双工功能核心函数
+async function handleUserVoiceInput(userText) {
+    try {
+        console.log('处理用户语音输入:', userText);
+        
+        // 显示用户输入
+        updateSubtitle(`用户: ${userText}`);
+        
+        // 调用AI对话接口获取回复
+        const aiResponse = await getAIResponse(userText);
+        console.log('AI回复:', aiResponse);
+        
+        if (aiResponse && avatarInstance) {
+            // 使用虚拟人播放AI回复
+            await avatarInstance.writeText(aiResponse, {
+                tts: duplexConfig.tts
+            });
+            
+            // 显示AI回复字幕
+            updateSubtitle(`AI: ${aiResponse}`);
+        }
+        
+    } catch (error) {
+        console.error('处理用户语音输入失败:', error);
+        updateAvatarStatus('处理失败');
+    }
+}
+
+// 获取AI回复的函数（需要根据实际AI接口调整）
+async function getAIResponse(userInput) {
+    try {
+        // 这里应该调用您的AI对话接口
+        // 示例：调用现有的AI助手接口
+        const response = await fetch('/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                message: userInput,
+                mode: 'avatar'
+            })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            return data.response || data.message || '抱歉，我没有理解您的问题。';
+        } else {
+            throw new Error('AI接口调用失败');
+        }
+    } catch (error) {
+        console.error('获取AI回复失败:', error);
+        return '抱歉，我现在无法回答您的问题，请稍后再试。';
+    }
+}
+
+// 开始录音 - 全双工模式（参考App.tsx的startRecord实现）
+function startDuplexRecording() {
+    if (!avatarInstance) {
+        console.error('虚拟人实例未初始化');
+        return false;
+    }
+    
+    try {
+        // 全双工模式固定使用16k采样率（根据WebSDK文档）
+        const sampleRate = 16000;
+        
+        // 检查是否需要重新创建录音器
+        if (avatarInstance.recorder) {
+            // 全双工模式使用16k采样率
+            if (avatarInstance.recorder.sampleRate !== sampleRate) {
+                avatarInstance.destroyRecorder();
+            }
+        }
+        
+        // 创建录音器（如果不存在）
+        if (!avatarInstance.recorder) {
+            avatarInstance.createRecorder({
+                sampleRate: sampleRate, // 全双工模式固定使用16k
+            });
+        }
+        
+        const recorder = avatarInstance.recorder;
+        if (recorder) {
+            // 开始录音：全双工模式duration为0，表示持续录音
+            recorder.startRecord(
+                0, // 全双工模式duration为0
+                () => {
+                    console.log('录音自动停止');
+                    updateAvatarStatus('录音结束');
+                },
+                {
+                    nlp: true, // 启用NLP处理
+                }
+            );
+            
+            console.log('全双工录音开始');
+            updateAvatarStatus('录音中');
+            return true;
+        }
+        
+    } catch (error) {
+        console.error('开始录音失败:', error);
+        updateAvatarStatus('录音失败');
+        return false;
+    }
+}
+
+// 停止录音 - 全双工模式（参考App.tsx的stopRecorder实现）
+function stopDuplexRecording() {
+    if (!avatarInstance) {
+        console.error('虚拟人实例未初始化');
+        return false;
+    }
+    
+    try {
+        const recorder = avatarInstance.recorder;
+        if (recorder) {
+            recorder.stopRecord();
+            console.log('全双工录音停止');
+            updateAvatarStatus('处理中');
+            return true;
+        } else {
+            console.warn('录音器不存在');
+            return false;
+        }
+    } catch (error) {
+        console.error('停止录音失败:', error);
+        return false;
+    }
+}
+
+// 打断虚拟人播放
+function interruptAvatar() {
+    if (!avatarInstance) {
+        console.error('虚拟人实例未初始化');
+        return false;
+    }
+    
+    try {
+        avatarInstance.interrupt();
+        console.log('虚拟人播放被打断');
+        updateAvatarStatus('已打断');
+        return true;
+    } catch (error) {
+        console.error('打断虚拟人失败:', error);
+        return false;
+    }
+}
+
+// 发送文本到虚拟人 - 修改为关闭nlp功能
+async function sendTextToAvatar(text, options = {}) {
+    if (!avatarInstance) {
+        console.error('虚拟人实例未初始化');
+        return false;
+    }
+    
+    try {
+        const ttsOptions = {
+            ...duplexConfig.tts,
+            nlp: false,  // 关闭nlp语义理解
+            ...options
+        };
+        
+        const requestId = await avatarInstance.writeText(text, ttsOptions);
+        
+        console.log('文本发送成功:', requestId);
+        return requestId;
+        
+    } catch (error) {
+        console.error('发送文本到虚拟人失败:', error);
+        return false;
+    }
+}
+
+// 检查配置完整性
+function checkAvatarConfig() {
+    const requiredFields = ['appId', 'apiKey', 'apiSecret', 'sceneId', 'avatar_id'];
+    const missingFields = requiredFields.filter(field => 
+        !avatarConfig[field] || 
+        avatarConfig[field] === `YOUR_${field.toUpperCase()}` ||
+        avatarConfig[field] === 'YOUR_AVATAR_ID' ||
+        avatarConfig[field] === ''
+    );
+    
+    if (missingFields.length > 0) {
+        console.warn('虚拟人SDK配置不完整，缺少字段:', missingFields);
+        console.log('当前配置:', {
+            appId: avatarConfig.appId ? '已配置' : '未配置',
+            apiKey: avatarConfig.apiKey ? '已配置' : '未配置',
+            apiSecret: avatarConfig.apiSecret ? '已配置' : '未配置',
+            sceneId: avatarConfig.sceneId ? '已配置' : '未配置',
+            avatar_id: avatarConfig.avatar_id ? '已配置' : '未配置'
+        });
+        return false;
+    }
+    
+    console.log('虚拟人SDK配置检查通过');
+    return true;
+}
+
+// 获取播放器实例 - 与App.tsx保持一致
+function getPlayerInstance() {
+    if (!avatarInstance) {
+        console.error('虚拟人实例未初始化');
+        return null;
+    }
+    
+    try {
+        return avatarInstance.getPlayerInstance();
+    } catch (error) {
+        console.error('获取播放器实例失败:', error);
+        return null;
+    }
+}
+
+// 创建播放器实例 - 与App.tsx保持一致
+async function createPlayerInstance(wrapper) {
+    if (!avatarInstance) {
+        console.error('虚拟人实例未初始化');
+        return null;
+    }
+    
+    try {
+        const player = await avatarInstance.createPlayerInstance(wrapper);
+        console.log('播放器实例创建成功');
+        return player;
+    } catch (error) {
+        console.error('创建播放器实例失败:', error);
+        return null;
+    }
+}
+
+// 监听播放器事件 - 与App.tsx保持一致
+function listenPlayerEvents(player) {
+    if (!player) return;
+    
+    // 播放器准备就绪
+    player.on('ready', () => {
+        console.log('播放器准备就绪');
+    });
+    
+    // 播放开始
+    player.on('play', () => {
+        console.log('播放开始');
+    });
+    
+    // 播放暂停
+    player.on('pause', () => {
+        console.log('播放暂停');
+    });
+    
+    // 播放结束
+    player.on('ended', () => {
+        console.log('播放结束');
+    });
+    
+    // 播放错误
+    player.on('error', (error) => {
+        console.error('播放器错误:', error);
+    });
+}
+
+// 更新语音对话按钮功能，支持本地语音识别模式
+function updateVoiceButtonForLocal() {
+    const voiceButton = document.querySelector('.ai-avatar-voice-main');
+    if (voiceButton) {
+        // 移除原有事件监听器
+        voiceButton.replaceWith(voiceButton.cloneNode(true));
+        const newVoiceButton = document.querySelector('.ai-avatar-voice-main');
+        
+        // 添加新的事件监听器
+        newVoiceButton.addEventListener('click', function() {
+            // 使用本地语音识别模式
+            toggleAvatarVoiceInput();
+        });
+    }
+}
+
+// 销毁虚拟人实例 - 与App.tsx保持一致
+function destroyAvatarInstance() {
+    if (avatarInstance) {
+        try {
+            avatarInstance.destroy();
+            avatarInstance = null;
+            console.log('虚拟人实例已销毁');
+        } catch (error) {
+            console.error('销毁虚拟人实例失败:', error);
+        }
+    }
+}
+
+// 暴露全局变量供调试使用
+window.avatarInstance = avatarInstance;
+window.startAvatar = startAvatar;
+window.stopAvatar = stopAvatar;
+window.initAvatarSDK = initAvatarSDK;
+window.handleUserVoiceInputWithCoze = handleUserVoiceInputWithCoze;
+window.startLocalVoiceRecording = startLocalVoiceRecording;
+window.stopLocalVoiceRecording = stopLocalVoiceRecording;
+window.getCozeResponse = getCozeResponse;
+window.initLocalSpeechRecognition = initLocalSpeechRecognition;
+window.sendTextToAvatar = sendTextToAvatar;
+window.checkAvatarConfig = checkAvatarConfig;
+window.getPlayerInstance = getPlayerInstance;
+window.createPlayerInstance = createPlayerInstance;
+window.listenPlayerEvents = listenPlayerEvents;
+window.destroyAvatarInstance = destroyAvatarInstance;
+window.updateVoiceButtonForLocal = updateVoiceButtonForLocal;
+
+// 检查用户输入是否是岗位创建请求
+function isJobCreationRequest(userText) {
+    const jobCreationKeywords = [
+        '岗位创建', '创建岗位', '新建岗位', '添加岗位',
+        '岗位创建界面', '岗位创建页面', '打开岗位创建',
+        '跳转岗位创建', '进入岗位创建', '岗位发布',
+        '发布岗位', '创建职位', '新建职位', '添加职位'
+    ];
+    
+    const lowerText = userText.toLowerCase();
+    return jobCreationKeywords.some(keyword => 
+        lowerText.includes(keyword.toLowerCase()) || 
+        lowerText.includes(keyword)
+    );
+}
+
+// 检查是否为岗位选择请求
+function isJobSelectionRequest(userText) {
+    const lowerText = userText.toLowerCase();
+    
+    // 检查是否包含选择相关的关键词
+    const hasSelectionKeyword = ['选择', '帮我选择', '请选择', '我要选择', '选一个'].some(keyword => 
+        lowerText.includes(keyword.toLowerCase())
+    );
+    
+    // 检查是否包含岗位名称
+    const jobTypes = [
+        'AI算法工程师', '算法工程师', '机器学习工程师', '大数据开发工程师',
+        '数据分析师', '物联网开发工程师', '嵌入式工程师', '智能系统架构师',
+        'AI产品经理', '智能运维工程师'
+    ];
+    
+    const hasJobType = jobTypes.some(jobType => 
+        lowerText.includes(jobType.toLowerCase())
+    );
+    
+    return hasSelectionKeyword && hasJobType;
+}
+
+// 从用户输入中提取岗位类型
+function extractJobType(userText) {
+    const jobTypeMapping = {
+        'AI算法工程师': 'AI算法工程师',
+        '算法工程师': 'AI算法工程师',
+        '机器学习工程师': '机器学习工程师',
+        '大数据开发工程师': '大数据开发工程师',
+        '数据分析师': '数据分析师',
+        '物联网开发工程师': '物联网开发工程师',
+        '嵌入式工程师': '嵌入式工程师',
+        '智能系统架构师': '智能系统架构师',
+        'AI产品经理': 'AI产品经理',
+        '智能运维工程师': '智能运维工程师'
+    };
+    
+    const lowerText = userText.toLowerCase();
+    
+    for (const [key, value] of Object.entries(jobTypeMapping)) {
+        if (lowerText.includes(key.toLowerCase())) {
+            return value;
+        }
+    }
+    
+    return null;
+}
+
+// 自动选择岗位类型（在岗位创建页面中执行DOM操作）
+function autoSelectJobType(jobType) {
+    console.log('尝试自动选择岗位类型:', jobType);
+    
+    // 检查当前是否在岗位创建页面
+    if (!window.location.pathname.includes('/job/create')) {
+        console.log('当前不在岗位创建页面，无法执行岗位选择');
+        return false;
+    }
+    
+    try {
+        // 查找对应的岗位按钮
+        const buttons = document.querySelectorAll('.job-type-btn');
+        let targetButton = null;
+        
+        buttons.forEach(button => {
+            if (button.textContent.trim() === jobType) {
+                targetButton = button;
+            }
+        });
+        
+        if (targetButton) {
+            console.log('找到目标按钮，执行点击操作');
+            // 模拟点击按钮
+            targetButton.click();
+            return true;
+        } else {
+            console.log('未找到对应的岗位按钮:', jobType);
+            return false;
+        }
+    } catch (error) {
+        console.error('自动选择岗位时发生错误:', error);
+        return false;
+    }
+}
+
+// 跳转到岗位创建页面
+function jumpToJobCreation() {
+    console.log('正在跳转到岗位创建页面...');
+    try {
+        // 使用相对路径进行页面跳转
+        console.log('尝试使用相对路径跳转...');
+        window.location.href = '/job/create';
+        
+        // 如果有待选择的岗位类型，设置页面加载后的处理
+        if (window.pendingJobSelectionAfterJump) {
+            const jobType = window.pendingJobSelectionAfterJump;
+            window.pendingJobSelectionAfterJump = null;
+            
+            // 页面加载后执行岗位选择
+            setTimeout(() => {
+                console.log('页面跳转完成，执行岗位选择:', jobType);
+                autoSelectJobType(jobType);
+            }, 1000); // 给页面一些时间加载
+        }
+        
+    } catch (error) {
+        console.error('相对路径跳转失败:', error);
+        // 备用跳转方式：使用绝对路径
+        try {
+            console.log('尝试使用绝对路径跳转...');
+            window.location.href = 'http://localhost:5000/job/create';
+        } catch (fallbackError) {
+            console.error('绝对路径跳转也失败:', fallbackError);
+            // 最后的备用方式
+            try {
+                console.log('尝试使用window.open跳转...');
+                window.open('/job/create', '_self');
+            } catch (finalError) {
+                console.error('所有跳转方式都失败:', finalError);
+                alert('跳转失败，请手动访问岗位创建页面');
+            }
+        }
+    }
+}
+
+</script>

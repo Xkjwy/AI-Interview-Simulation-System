@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJ题库 - 在线编程练习</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            color: #2d3748;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(72, 187, 120, 0.1);
+            border: 1px solid rgba(72, 187, 120, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #2d5a27;
+            margin: 0 0 20px 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .filter-select, .search-input {
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .filter-select:focus, .search-input:focus {
+            outline: none;
+            border-color: #48bb78;
+            box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.1);
+        }
+
+        .search-group {
+            position: relative;
+        }
+
+        .search-input {
+            width: 250px;
+            padding-right: 45px;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        .problems-table {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(72, 187, 120, 0.1);
+            border: 1px solid rgba(72, 187, 120, 0.08);
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .table-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+
+        td {
+            font-size: 0.9rem;
+        }
+
+        .problem-title {
+            font-weight: 600;
+            color: #2d5a27;
+        }
+
+        .problem-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .problem-title a:hover {
+            color: #48bb78;
+        }
+
+/* 难度标签基础样式 */
+.badge-difficulty {
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+    display: inline-block;
+    min-width: 65px;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    letter-spacing: 0.5px;
+}
+
+/* 入门 (0-599) - 清新绿色 */
+.difficulty-beginner {
+    background: linear-gradient(135deg, #52c41a, #389e0d);
+    box-shadow: 0 2px 8px rgba(82, 196, 26, 0.3);
+}
+
+/* 初级 (600-799) - 活力青绿 */
+.difficulty-junior {
+    background: linear-gradient(135deg, #73d13d, #52c41a);
+    box-shadow: 0 2px 8px rgba(115, 209, 61, 0.3);
+}
+
+/* 中级 (800-999) - 清新青色 */
+.difficulty-intermediate {
+    background: linear-gradient(135deg, #13c2c2, #08979c);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(19, 194, 194, 0.3);
+}
+
+/* 高级 (1000-1199) - 天蓝色 */
+.difficulty-senior {
+    background: linear-gradient(135deg, #1890ff, #096dd9);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+}
+
+/* 骨干 (1200-1399) - 热情橙色 */
+.difficulty-backbone {
+    background: linear-gradient(135deg, #fa541c, #d4380d);
+    box-shadow: 0 2px 8px rgba(250, 84, 28, 0.3);
+}
+
+/* 专家 (1400-1599) - 深邃红橙 */
+.difficulty-expert {
+    background: linear-gradient(135deg, #f5222d, #cf1322);
+    box-shadow: 0 2px 8px rgba(245, 34, 45, 0.3);
+}
+
+/* 顶尖 (1600-1799) - 神秘紫红 */
+.difficulty-top {
+    background: linear-gradient(135deg, #eb2f96, #c41d7f);
+    box-shadow: 0 2px 8px rgba(235, 47, 150, 0.3);
+}
+
+/* 王者 (1800-1999) - 高贵紫色 */
+.difficulty-king {
+    background: linear-gradient(135deg, #722ed1, #531dab);
+    box-shadow: 0 2px 8px rgba(114, 46, 209, 0.3);
+}
+
+/* 传奇 (2000+) - 高贵深黑 */
+.difficulty-legend {
+    background: linear-gradient(135deg, #23272a, #111113);
+    box-shadow: 0 2px 8px rgba(35, 39, 42, 0.3);
+}
+
+/* 悬停效果 */
+.badge-difficulty:hover {
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 激活状态 */
+.badge-difficulty:active {
+    transform: translateY(0) scale(0.98);
+}
+
+        .category {
+            background: #e6fffa;
+            color: #2d5a27;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .acceptance-rate {
+            font-weight: 600;
+        }
+
+        .pagination {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-btn {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .page-btn:hover {
+            border-color: #48bb78;
+            color: #48bb78;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border-color: #48bb78;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #68d391, #48bb78);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filters {
+                justify-content: center;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>🎯 面试训练--算法训练</h2>
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                ← 返回主页
+            </a>
+        </div>
+
+        <div class="header-actions">
+            <form method="GET" style="display: contents;">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>难度</label>
+                        <select name="difficulty" class="filter-select" onchange="this.form.submit()">
+                            <option value="">全部难度</option>
+                            <option value="400" {% if current_difficulty == '400' %}selected{% endif %}>0-599分
+                            </option>
+                            <option value="600" {% if current_difficulty == '600' %}selected{% endif %}>
+                                600-799分
+                            </option>
+                            <option value="800" {% if current_difficulty == '800' %}selected{% endif %}>
+                                800-999分
+                            </option>
+                            <option value="1000" {% if current_difficulty == '1000' %}selected{% endif %}>
+                                1000-1199分
+                            </option>
+                            <option value="1200" {% if current_difficulty == '1200' %}selected{% endif %}>
+                                1200-1399分
+                            </option>
+                            <option value="1400" {% if current_difficulty == '1400' %}selected{% endif %}>
+                                1400-1599分
+                            </option>
+                            <option value="1600" {% if current_difficulty == '1600' %}selected{% endif %}>
+                                1600-1799分
+                            </option>
+                            <option value="1800" {% if current_difficulty == '1800' %}selected{% endif %}>
+                                1800-1999分
+                            </option>
+                            <option value="2000" {% if current_difficulty == '2000' %}selected{% endif %}>
+                                2000+分
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>分类</label>
+                        <select name="category" class="filter-select" onchange="this.form.submit()">
+                            <option value="">全部分类</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat }}" {% if current_category == cat %}selected{% endif %}>
+                                    {{ cat }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>搜索</label>
+                        <div class="search-group">
+                            <input type="text" name="search" class="search-input"
+                                   placeholder="搜索题目..." value="{{ current_search }}">
+                            <button type="submit" class="search-btn">搜索</button>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" name="page" value="1">
+            </form>
+
+            <div class="stats">
+                <span>共 <strong>{{ total_problems }}</strong> 道题目</span>
+                <span>第 <strong>{{ current_page }}</strong> / {{ total_pages }} 页</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="problems-table">
+        <div class="table-header">
+            <h2 class="table-title">题目列表</h2>
+        </div>
+
+        {% if problems %}
+            <table>
+                <thead>
+                <tr>
+                    <th style="width: 60px;">ID</th>
+                    <th>题目</th>
+                    <th style="width: 100px;">难度</th>
+                    <th style="width: 120px;">分类</th>
+                    <th style="width: 100px;">通过率</th>
+                    <th style="width: 80px;">提交</th>
+                    <th style="width: 80px;">通过</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for problem in problems %}
+                    <tr>
+                        <td><strong>{{ problem.id }}</strong></td>
+                        <td class="problem-title">
+                            <a href="{{ url_for('oj_problem', problem_id=problem.id) }}">
+                                {{ problem.title }}
+                            </a>
+                        </td>
+                        <td>
+    <span class="badge-difficulty
+        {% if problem.difficulty|int < 600 %}difficulty-beginner
+        {% elif problem.difficulty|int < 800 %}difficulty-junior
+        {% elif problem.difficulty|int < 1000 %}difficulty-intermediate
+        {% elif problem.difficulty|int < 1200 %}difficulty-senior
+        {% elif problem.difficulty|int < 1400 %}difficulty-backbone
+        {% elif problem.difficulty|int < 1600 %}difficulty-expert
+        {% elif problem.difficulty|int < 1800 %}difficulty-top
+        {% elif problem.difficulty|int < 2000 %}difficulty-king
+        {% else %}difficulty-legend
+        {% endif %}">
+        <i class="fas fa-signal"></i> {{ problem.difficulty }}分
+    </span>
+                        </td>
+                        <td>
+                            <span class="category">{{ problem.category }}</span>
+                        </td>
+                        <td>
+                            <span class="acceptance-rate {% if problem.acceptance_rate >= 50 %}rate-high{% elif problem.acceptance_rate >= 20 %}rate-medium{% else %}rate-low{% endif %}">
+                                {{ problem.acceptance_rate }}%
+                            </span>
+                        </td>
+                        <td>{{ problem.total_submissions }}</td>
+                        <td>{{ problem.accepted_count }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty-state">
+                <i>🔍</i>
+                <h3>没有找到符合条件的题目</h3>
+                <p>尝试调整筛选条件或搜索关键词</p>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if total_pages > 1 %}
+        <div class="pagination">
+            {% if current_page > 1 %}
+                <a href="?page=1&difficulty={{ current_difficulty }}&category={{ current_category }}&search={{ current_search }}"
+                   class="page-btn">首页</a>
+                <a href="?page={{ current_page - 1 }}&difficulty={{ current_difficulty }}&category={{ current_category }}&search={{ current_search }}"
+                   class="page-btn">上一页</a>
+            {% endif %}
+
+            {% for page_num in range(max(1, current_page - 2), min(total_pages + 1, current_page + 3)) %}
+                <a href="?page={{ page_num }}&difficulty={{ current_difficulty }}&category={{ current_category }}&search={{ current_search }}"
+                   class="page-btn {% if page_num == current_page %}active{% endif %}">{{ page_num }}</a>
+            {% endfor %}
+
+            {% if current_page < total_pages %}
+                <a href="?page={{ current_page + 1 }}&difficulty={{ current_difficulty }}&category={{ current_category }}&search={{ current_search }}"
+                   class="page-btn">下一页</a>
+                <a href="?page={{ total_pages }}&difficulty={{ current_difficulty }}&category={{ current_category }}&search={{ current_search }}"
+                   class="page-btn">末页</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

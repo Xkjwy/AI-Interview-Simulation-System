@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智面通AI - 管理员控制台</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f6fbf8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .layout {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: #fff;
+            border-right: 1.5px solid #e6f0ea;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+            height: 100%;
+        }
+
+        .sidebar > div:first-of-type {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .sidebar-header {
+            padding: 36px 0 0 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar-logo {
+            width: 56px;
+            height: 56px;
+            margin-right: 16px;
+            background: linear-gradient(135deg, #357a50 0%, #4a9d6b 50%, #5cb85c 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .sidebar-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #357a50;
+            letter-spacing: 1px;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        .sidebar-menu {
+            margin: 48px 0 0 0;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .menu-section {
+            margin-bottom: 32px;
+        }
+
+        .menu-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #357a50;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: #f0f8f4;
+            border-color: #b7e2c6;
+        }
+
+        .menu-item.active {
+            background: #e6f4ea;
+            border-color: #357a50;
+            color: #357a50;
+            font-weight: 600;
+        }
+
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-footer {
+            padding: 0 32px 32px 32px;
+        }
+
+        .admin-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 18px;
+            padding: 22px;
+            color: white;
+            text-align: center;
+        }
+
+        .admin-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .admin-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .main {
+            flex: 1;
+            background: #f6fbf8;
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-header {
+            background: white;
+            padding: 24px 40px;
+            border-bottom: 1px solid #e6f0ea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #357a50 0%, #4a9d6b 100%);
+            color: white;
+            box-shadow: 0 4px 16px rgba(53, 122, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(53, 122, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .main-content {
+            padding: 40px;
+            flex: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e6f0ea;
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .stat-change {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .stat-change.positive {
+            color: #27ae60;
+        }
+
+        .stat-change.negative {
+            color: #e74c3c;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e6f0ea;
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e6f0ea;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #e6f0ea;
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid #e6f0ea;
+            color: #495057;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-top: 24px;
+        }
+
+        .tab-container {
+            margin-bottom: 24px;
+        }
+
+        .tab-nav {
+            display: flex;
+            border-bottom: 2px solid #e6f0ea;
+            margin-bottom: 24px;
+        }
+
+        .tab-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tab-item.active {
+            color: #357a50;
+            border-bottom-color: #357a50;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .privacy-notice {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .privacy-notice-title {
+            font-weight: 600;
+            color: #d35400;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .privacy-notice-text {
+            color: #d35400;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* 时间范围选择器样式 */
+        .time-range-selector {
+            display: flex;
+            gap: 8px;
+        }
+
+        .time-btn {
+            padding: 8px 16px;
+            border: 1px solid #dee2e6;
+            background: #f8f9fa;
+            color: #495057;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .time-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+
+        .time-btn.active {
+            background: linear-gradient(135deg, #357a50 0%, #4a9d6b 100%);
+            color: white;
+            border-color: #357a50;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .layout {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-range-selector {
+                flex-wrap: wrap;
+            }
+            
+            .time-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div>
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">🛡️</div>
+                    <div>
+                        <div class="sidebar-title">管理控制台<span class="admin-badge">ADMIN</span></div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-menu">
+                    <div class="menu-section">
+                        <div class="menu-section-title">概览</div>
+                        <div class="menu-item active" onclick="showSection('dashboard')">
+                            <div class="menu-icon">📊</div>
+                            <span>数据概览</span>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-section">
+                        <div class="menu-section-title">用户管理</div>
+                        <div class="menu-item" onclick="showSection('users')">
+                            <div class="menu-icon">👥</div>
+                            <span>用户列表</span>
+                        </div>
+                        <div class="menu-item" onclick="showSection('user-stats')">
+                            <div class="menu-icon">📈</div>
+                            <span>用户统计</span>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-section">
+                        <div class="menu-section-title">内容管理</div>
+                        <div class="menu-item" onclick="showSection('jobs')">
+                            <div class="menu-icon">💼</div>
+                            <span>岗位管理</span>
+                        </div>
+                        <div class="menu-item" onclick="showSection('interviews')">
+                            <div class="menu-icon">🎯</div>
+                            <span>面试记录</span>
+                        </div>
+                    </div>
+                    
+
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="admin-card">
+                    <div class="admin-title">管理员权限</div>
+                    <div class="admin-subtitle">拥有系统完整访问权限</div>
+                </div>
+                <div style="margin-top: 16px;">
+                    <button class="btn btn-secondary" onclick="logout()" style="width: 100%; background: #f8f9fa; color: #495057; border: 1px solid #dee2e6;">🚪 退出登录</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="main">
+            <div class="main-header">
+                <h1 class="page-title" id="page-title">数据概览</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="refreshData()">🔄 刷新数据</button>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <!-- 隐私提醒 -->
+                <div class="privacy-notice">
+                    <div class="privacy-notice-title">
+                        🔒 隐私保护提醒
+                    </div>
+                    <div class="privacy-notice-text">
+                        管理员界面显示的所有数据均已脱敏处理，不包含用户真实姓名、联系方式等敏感信息。请严格遵守数据保护规定，确保用户隐私安全。
+                    </div>
+                </div>
+                
+                <!-- 数据概览部分 -->
+                <div id="dashboard-section" class="section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-title">总用户数</div>
+                                <div class="stat-icon" style="background: #e3f2fd; color: #1976d2;">👥</div>
+                            </div>
+                            <div class="stat-value" id="total-users">1,247</div>
+                            <div class="stat-change positive">+12% 本月</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-title">活跃用户</div>
+                                <div class="stat-icon" style="background: #e8f5e8; color: #388e3c;">🟢</div>
+                            </div>
+                            <div class="stat-value" id="active-users">892</div>
+                            <div class="stat-change positive">+8% 本周</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-title">总岗位数</div>
+                                <div class="stat-icon" style="background: #fff3e0; color: #f57c00;">💼</div>
+                            </div>
+                            <div class="stat-value" id="total-jobs">156</div>
+                            <div class="stat-change positive">+15% 本月</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-title">面试次数</div>
+                                <div class="stat-icon" style="background: #fce4ec; color: #c2185b;">🎯</div>
+                            </div>
+                            <div class="stat-value" id="total-interviews">3,428</div>
+                            <div class="stat-change positive">+23% 本月</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">用户增长趋势</h2>
+                            <div class="time-range-selector">
+                                <button class="time-btn" data-range="week" onclick="changeTimeRange('week')">最近一周</button>
+                                <button class="time-btn active" data-range="month" onclick="changeTimeRange('month')">最近一月</button>
+                                <button class="time-btn" data-range="year" onclick="changeTimeRange('year')">最近一年</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="userGrowthChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">面试活动统计</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="interviewStatsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 用户管理部分 -->
+                <div id="users-section" class="section hidden">
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">用户列表</h2>
+                            <div>
+                                <input type="text" placeholder="搜索用户..." style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; margin-right: 12px;">
+                                <button class="btn btn-secondary">🔍 搜索</button>
+                            </div>
+                        </div>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>用户ID</th>
+                                    <th>用户名</th>
+                                    <th>邮箱</th>
+                                    <th>注册时间</th>
+                                    <th>状态</th>
+                                    <th>岗位数量</th>
+                                    <th>面试次数</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- 用户数据将通过JavaScript动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 用户统计部分 -->
+                <div id="user-stats-section" class="section hidden">
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">用户行为分析</h2>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="userActivityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 岗位管理部分 -->
+                <div id="jobs-section" class="section hidden">
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">岗位管理</h2>
+                        </div>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>岗位ID</th>
+                                    <th>岗位名称</th>
+                                    <th>创建者</th>
+                                    <th>创建时间</th>
+                                    <th>面试次数</th>
+                                    <th>平均分数</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jobs-table-body">
+                                <!-- 岗位数据将通过JavaScript动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 面试记录部分 -->
+                <div id="interviews-section" class="section hidden">
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">面试记录</h2>
+                            <div>
+                                <select style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; margin-right: 12px;">
+                                    <option>全部状态</option>
+                                    <option>进行中</option>
+                                    <option>已完成</option>
+                                    <option>已取消</option>
+                                </select>
+                                <button class="btn btn-secondary">筛选</button>
+                            </div>
+                        </div>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>面试ID</th>
+                                    <th>用户</th>
+                                    <th>岗位</th>
+                                    <th>开始时间</th>
+                                    <th>结束时间</th>
+                                    <th>状态</th>
+                                    <th>总分</th>
+                                </tr>
+                            </thead>
+                            <tbody id="interviews-table-body">
+                                <!-- 面试数据将通过JavaScript动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 页面状态管理
+        let currentSection = 'dashboard';
+        
+        // 显示指定部分
+        function showSection(sectionName) {
+            // 隐藏所有部分
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // 显示指定部分
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // 更新菜单状态
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.menu-item').classList.add('active');
+            
+            // 更新页面标题
+            const titles = {
+                'dashboard': '数据概览',
+                'users': '用户管理',
+                'user-stats': '用户统计',
+                'jobs': '岗位管理',
+                'interviews': '面试记录',
+
+            };
+            document.getElementById('page-title').textContent = titles[sectionName];
+            
+            currentSection = sectionName;
+            
+            // 加载对应数据
+            loadSectionData(sectionName);
+        }
+        
+        // 显示标签页
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // 加载部分数据
+        function loadSectionData(sectionName) {
+            switch(sectionName) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'users':
+                    loadUsersData();
+                    break;
+                case 'user-stats':
+                    loadUserStatsData();
+                    break;
+                case 'jobs':
+                    loadJobsData();
+                    break;
+                case 'interviews':
+                    loadInterviewsData();
+                    break;
+            }
+        }
+        
+        // 加载仪表板数据
+        function loadDashboardData() {
+            // 直接使用模拟数据，无需API调用
+            // 统计数据已在HTML中设置，这里主要创建图表
+            
+            // 创建用户增长图表（默认显示月度数据）
+            createUserGrowthChart('month');
+            
+            // 创建面试统计图表
+            createInterviewStatsChart();
+            
+            // 初始化时间范围数据
+            updateStatsForTimeRange('month');
+        }
+        
+        // 加载用户数据
+        function loadUsersData() {
+            const tbody = document.getElementById('users-table-body');
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px;">正在加载用户数据...</td></tr>';
+            
+            fetch('/admin/api/users')
+                .then(response => response.json())
+                .then(data => {
+                    displayUsersTable(data.users);
+                })
+                .catch(error => {
+                    console.error('加载用户数据失败:', error);
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px; color: #e74c3c;">加载失败，请稍后重试</td></tr>';
+                });
+        }
+        
+        // 显示用户表格
+        function displayUsersTable(users) {
+            const tbody = document.getElementById('users-table-body');
+            if (!users || users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px;">暂无用户数据</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>USER_${user.id}</td>
+                    <td>${user.username}</td>
+                    <td>${user.email ? user.email.replace(/(.{2}).*(@.*)/, '$1***$2') : '未设置'}</td>
+                    <td>${new Date(user.created_at || Date.now()).toLocaleDateString()}</td>
+                    <td><span class="status-badge status-active">活跃</span></td>
+                    <td>${user.job_count || 0}</td>
+                    <td>${user.interview_count || 0}</td>
+                    <td>
+                        <button class="btn btn-danger" style="padding: 6px 12px; font-size: 12px; background: #e74c3c; border-color: #e74c3c;" onclick="deleteUser(${user.id}, '${user.username}')">删除</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // 加载岗位数据
+        function loadJobsData() {
+            const tbody = document.getElementById('jobs-table-body');
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px;">正在加载岗位数据...</td></tr>';
+            
+            fetch('/admin/api/jobs')
+                .then(response => response.json())
+                .then(data => {
+                    displayJobsTable(data.jobs);
+                })
+                .catch(error => {
+                    console.error('加载岗位数据失败:', error);
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px; color: #e74c3c;">加载失败，请稍后重试</td></tr>';
+                });
+        }
+        
+        // 显示岗位表格
+        function displayJobsTable(jobs) {
+            const tbody = document.getElementById('jobs-table-body');
+            if (!jobs || jobs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">暂无岗位数据</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = jobs.map(job => `
+                <tr>
+                    <td>JOB_${job.id}</td>
+                    <td>${job.title}</td>
+                    <td>USER_${job.user_id}</td>
+                    <td>${new Date(job.create_time).toLocaleDateString()}</td>
+                    <td>${job.interview_count || 0}</td>
+                    <td>${job.avg_score ? job.avg_score.toFixed(1) : '-'}</td>
+                    <td><span class="status-badge status-active">活跃</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        // 加载面试数据
+        function loadInterviewsData() {
+            const tbody = document.getElementById('interviews-table-body');
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px;">正在加载面试数据...</td></tr>';
+            
+            fetch('/admin/api/interviews')
+                .then(response => response.json())
+                .then(data => {
+                    displayInterviewsTable(data.interviews);
+                })
+                .catch(error => {
+                    console.error('加载面试数据失败:', error);
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px; color: #e74c3c;">加载失败，请稍后重试</td></tr>';
+                });
+        }
+        
+        // 显示面试表格
+        function displayInterviewsTable(interviews) {
+            const tbody = document.getElementById('interviews-table-body');
+            if (!interviews || interviews.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">暂无面试数据</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = interviews.map(interview => `
+                <tr>
+                    <td>INT_${interview.id}</td>
+                    <td>USER_${interview.user_id}</td>
+                    <td>JOB_${interview.job_id}</td>
+                    <td>${new Date(interview.start_time).toLocaleString()}</td>
+                    <td>${interview.end_time ? new Date(interview.end_time).toLocaleString() : '-'}</td>
+                    <td><span class="status-badge ${interview.status === 'completed' ? 'status-active' : interview.status === 'in_progress' ? 'status-pending' : 'status-inactive'}">${getStatusText(interview.status)}</span></td>
+                    <td>${interview.final_score ? interview.final_score.toFixed(1) : '-'}</td>
+                </tr>
+            `).join('');
+        }
+        
+        // 获取状态文本
+        function getStatusText(status) {
+            const statusMap = {
+                'completed': '已完成',
+                'in_progress': '进行中',
+                'cancelled': '已取消',
+                'pending': '待开始'
+            };
+            return statusMap[status] || status;
+        }
+        
+        // 全局变量存储图表实例和当前时间范围
+        let userGrowthChartInstance = null;
+        let currentTimeRange = 'month';
+        
+        // 生成虚拟数据
+        function generateUserData() {
+            const now = new Date();
+            const data = {
+                week: {
+                    labels: [],
+                    newUsers: [],
+                    totalUsers: []
+                },
+                month: {
+                    labels: [],
+                    newUsers: [],
+                    totalUsers: []
+                },
+                year: {
+                    labels: [],
+                    newUsers: [],
+                    totalUsers: []
+                }
+            };
+            
+            // 生成最近一周数据（按天）
+            let cumulativeUsers = 1175; // 基础用户数，确保最后达到1247
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i);
+                data.week.labels.push(`${date.getMonth() + 1}/${date.getDate()}`);
+                const newUsers = i === 0 ? (1247 - cumulativeUsers) : Math.floor(Math.random() * 12) + 8; // 最后一天确保达到1247
+                data.week.newUsers.push(newUsers);
+                cumulativeUsers += newUsers;
+                data.week.totalUsers.push(cumulativeUsers);
+            }
+            
+            // 生成最近一月数据（按天）
+            cumulativeUsers = 850; // 重置基础用户数，确保最后达到1247
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i);
+                data.month.labels.push(`${date.getMonth() + 1}/${date.getDate()}`);
+                const newUsers = i === 0 ? (1247 - cumulativeUsers) : Math.floor(Math.random() * 15) + 8; // 最后一天确保达到1247
+                data.month.newUsers.push(newUsers);
+                cumulativeUsers += newUsers;
+                data.month.totalUsers.push(cumulativeUsers);
+            }
+            
+            // 生成最近一年数据（按月）
+            cumulativeUsers = 450; // 重置基础用户数，确保最后达到1247
+            for (let i = 11; i >= 0; i--) {
+                const date = new Date(now);
+                date.setMonth(date.getMonth() - i);
+                data.year.labels.push(`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`);
+                const newUsers = i === 0 ? (1247 - cumulativeUsers) : Math.floor(Math.random() * 70) + 50; // 最后一月确保达到1247
+                data.year.newUsers.push(newUsers);
+                cumulativeUsers += newUsers;
+                data.year.totalUsers.push(cumulativeUsers);
+            }
+            
+            return data;
+        }
+        
+        // 创建用户增长图表
+        function createUserGrowthChart(timeRange = 'month') {
+            const ctx = document.getElementById('userGrowthChart').getContext('2d');
+            const userData = generateUserData();
+            const currentData = userData[timeRange];
+            
+            // 销毁现有图表实例
+            if (userGrowthChartInstance) {
+                userGrowthChartInstance.destroy();
+            }
+            
+            userGrowthChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: currentData.labels,
+                    datasets: [{
+                        label: '新增用户',
+                        data: currentData.newUsers,
+                        borderColor: '#357a50',
+                        backgroundColor: 'rgba(53, 122, 80, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#357a50',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: timeRange === 'month' ? 3 : 5
+                    }, {
+                        label: '累计用户',
+                        data: currentData.totalUsers,
+                        borderColor: '#4a9d6b',
+                        backgroundColor: 'rgba(74, 157, 107, 0.1)',
+                        borderWidth: 3,
+                        fill: false,
+                        tension: 0.4,
+                        pointBackgroundColor: '#4a9d6b',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: timeRange === 'month' ? 3 : 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    size: 12,
+                                    weight: '500'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#357a50',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y}人`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 11
+                                },
+                                color: '#666',
+                                maxTicksLimit: timeRange === 'month' ? 10 : undefined
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 11
+                                },
+                                color: '#666',
+                                callback: function(value) {
+                                    return value + '人';
+                                }
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    },
+                    elements: {
+                        point: {
+                            hoverRadius: 8
+                        }
+                    },
+                    animation: {
+                        duration: 800,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+        }
+        
+        // 切换时间范围
+        function changeTimeRange(range) {
+            currentTimeRange = range;
+            
+            // 更新按钮状态
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-range="${range}"]`).classList.add('active');
+            
+            // 重新创建图表
+            createUserGrowthChart(range);
+            
+            // 更新统计数据
+            updateStatsForTimeRange(range);
+        }
+        
+        // 根据时间范围更新统计数据
+        function updateStatsForTimeRange(range) {
+            const userData = generateUserData();
+            const currentData = userData[range];
+            const totalUsers = currentData.totalUsers[currentData.totalUsers.length - 1];
+            
+            // 更新总用户数显示
+            document.getElementById('total-users').textContent = totalUsers.toLocaleString();
+            
+            // 计算增长率
+            let growthRate;
+            if (range === 'week') {
+                const weekAgo = currentData.totalUsers[0];
+                growthRate = ((totalUsers - weekAgo) / weekAgo * 100).toFixed(1);
+            } else if (range === 'month') {
+                const monthAgo = currentData.totalUsers[0];
+                growthRate = ((totalUsers - monthAgo) / monthAgo * 100).toFixed(1);
+            } else {
+                const yearAgo = currentData.totalUsers[0];
+                growthRate = ((totalUsers - yearAgo) / yearAgo * 100).toFixed(1);
+            }
+            
+            // 更新增长率显示
+            const changeElement = document.querySelector('#total-users').parentElement.querySelector('.stat-change');
+            const timeText = range === 'week' ? '本周' : range === 'month' ? '本月' : '本年';
+            changeElement.textContent = `+${growthRate}% ${timeText}`;
+        }
+        
+        // 创建面试统计图表
+        function createInterviewStatsChart(data) {
+            const ctx = document.getElementById('interviewStatsChart').getContext('2d');
+            
+            // 模拟数据：面试状态分布
+            const simulatedData = {
+                labels: ['已完成', '进行中', '待开始'],
+                values: [342, 45, 67],
+                colors: ['#357a50', '#f39c12', '#3498db']
+            };
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data?.labels || simulatedData.labels,
+                    datasets: [{
+                        data: data?.values || simulatedData.values,
+                        backgroundColor: data?.colors || simulatedData.colors,
+                        borderWidth: 3,
+                        borderColor: '#ffffff',
+                        hoverBorderWidth: 4,
+                        hoverBorderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    size: 12,
+                                    weight: '500'
+                                },
+                                generateLabels: function(chart) {
+                                    const data = chart.data;
+                                    if (data.labels.length && data.datasets.length) {
+                                        return data.labels.map((label, i) => {
+                                            const value = data.datasets[0].data[i];
+                                            const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                            const percentage = ((value / total) * 100).toFixed(1);
+                                            return {
+                                                text: `${label}: ${value}次 (${percentage}%)`,
+                                                fillStyle: data.datasets[0].backgroundColor[i],
+                                                strokeStyle: data.datasets[0].backgroundColor[i],
+                                                lineWidth: 0,
+                                                pointStyle: 'circle'
+                                            };
+                                        });
+                                    }
+                                    return [];
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#357a50',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                    return `${context.label}: ${context.parsed}次 (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    elements: {
+                        arc: {
+                            borderRadius: 8
+                        }
+                    },
+                    animation: {
+                        animateRotate: true,
+                        animateScale: true,
+                        duration: 1000
+                    }
+                }
+            });
+        }
+        
+        // 加载用户统计数据
+        function loadUserStatsData() {
+            // 模拟数据：用户活跃度统计
+            const activityData = {
+                labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+                activeUsers: [45, 52, 48, 61, 55, 38, 42],
+                loginUsers: [38, 45, 41, 54, 48, 32, 36],
+                interviewUsers: [12, 18, 15, 22, 19, 8, 14]
+            };
+            
+            // 创建用户活跃度图表
+            const activityCtx = document.getElementById('userActivityChart').getContext('2d');
+            new Chart(activityCtx, {
+                type: 'bar',
+                data: {
+                    labels: activityData.labels,
+                    datasets: [{
+                        label: '活跃用户',
+                        data: activityData.activeUsers,
+                        backgroundColor: '#357a50',
+                        borderColor: '#357a50',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }, {
+                        label: '登录用户',
+                        data: activityData.loginUsers,
+                        backgroundColor: '#4a9d6b',
+                        borderColor: '#4a9d6b',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }, {
+                        label: '面试用户',
+                        data: activityData.interviewUsers,
+                        backgroundColor: '#5cb85c',
+                        borderColor: '#5cb85c',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    size: 12,
+                                    weight: '500'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#357a50',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y}人`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 11
+                                },
+                                color: '#666'
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 11
+                                },
+                                color: '#666',
+                                callback: function(value) {
+                                    return value + '人';
+                                }
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    },
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+        }
+        
+        // 工具函数
+        function refreshData() {
+            loadSectionData(currentSection);
+        }
+        
+
+        
+        function deleteUser(userId, username) {
+            if (username === 'admin') {
+                alert('不能删除管理员账户！');
+                return;
+            }
+            
+            if (confirm(`确定要删除用户 "${username}" 吗？\n\n此操作将永久删除该用户的所有数据，包括：\n- 用户账户信息\n- 创建的岗位\n- 面试记录\n- 上传的简历\n\n此操作不可撤销！`)) {
+                // 显示加载状态
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = '删除中...';
+                button.disabled = true;
+                
+                fetch(`/admin/api/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('用户删除成功！');
+                        // 重新加载用户列表
+                        loadUsersData();
+                    } else {
+                        alert('删除失败：' + (data.error || '未知错误'));
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('删除用户失败:', error);
+                    alert('删除失败，请稍后重试');
+                    button.textContent = originalText;
+                    button.disabled = false;
+                });
+            }
+        }
+        
+        function viewJobDetails(jobId) {
+            alert(`查看岗位 ${jobId} 的详细信息`);
+        }
+        
+        function viewInterviewDetails(interviewId) {
+            alert(`查看面试 ${interviewId} 的详细信息`);
+        }
+        
+        function showJobDetails() {
+            alert('岗位分析功能开发中...');
+        }
+        
+        // 退出登录函数
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                window.location.href = '/logout';
+            }
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>选择简历</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0faf5 0%, #e6f7f0 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .step-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 36px;
+            margin-bottom: 36px;
+        }
+
+        .step {
+            padding: 0 36px;
+            font-size: 17px;
+            color: #b7e2c6;
+            font-weight: 500;
+        }
+
+        .step.active {
+            color: #357a50;
+            font-weight: 700;
+            border-bottom: 2.5px solid #357a50;
+            background: none;
+        }
+
+        .step-arrow {
+            color: #b7e2c6;
+            font-size: 18px;
+        }
+
+        .main-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .main-subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 36px;
+        }
+
+        .resume-main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .resume-options {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .resume-option {
+            flex: 1;
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(53, 122, 80, 0.08);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .resume-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(53, 122, 80, 0.12);
+        }
+
+        .resume-option.active {
+            border: 2px solid #357a50;
+            background: #f6fbf8;
+        }
+
+        .resume-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+        }
+
+        .resume-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 12px;
+        }
+
+        .resume-desc {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .upload-area {
+            background: #fff;
+            border: 2px dashed #b7e2c6;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            transition: background 0.2s, border-color 0.2s;
+            display: none;
+        }
+
+        .upload-area.active {
+            display: block;
+        }
+
+        .upload-area:hover {
+            background: #f6fbf8;
+            border-color: #357a50;
+        }
+
+        .upload-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+        }
+
+        .upload-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .upload-desc {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .upload-btn {
+            padding: 12px 24px;
+            background: #357a50;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .upload-btn:hover {
+            background: #285c3c;
+        }
+
+        .manual-form {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .manual-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid #e6f4ea;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #222;
+            background: #f6fbf8;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            border-color: #b7e2c6;
+            outline: none;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-back {
+            background: #e6f4ea;
+            color: #357a50;
+            border: none;
+        }
+
+        .btn-back:hover {
+            background: #b7e2c6;
+            color: #fff;
+        }
+
+        .btn-next {
+            background: #357a50;
+            color: #fff;
+            border: none;
+        }
+
+        .btn-next:hover {
+            background: #285c3c;
+        }
+
+        @media (max-width: 768px) {
+            .resume-options {
+                flex-direction: column;
+            }
+        }
+
+        .processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+
+        .processing-container {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 90%;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .processing-spinner {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .processing-spinner .spinner-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid #e6f4ea;
+            border-radius: 50%;
+        }
+
+        .processing-spinner .spinner-ring:nth-child(1) {
+            border-top-color: #357a50;
+            animation: spin 1.2s linear infinite;
+        }
+
+        .processing-spinner .spinner-ring:nth-child(2) {
+            border-right-color: #b7e2c6;
+            animation: spin 1.2s linear infinite reverse;
+            animation-delay: -0.3s;
+        }
+
+        .processing-spinner .spinner-ring:nth-child(3) {
+            border-bottom-color: #357a50;
+            animation: spin 1.2s linear infinite;
+            animation-delay: -0.6s;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .processing-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 12px;
+        }
+
+        .processing-text {
+            color: #666;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .processing-steps {
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .processing-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #888;
+            transition: color 0.3s ease;
+        }
+
+        .processing-step.active {
+            color: #357a50;
+            font-weight: 600;
+        }
+
+        .processing-step.completed {
+            color: #357a50;
+        }
+
+        .step-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            border-radius: 50%;
+            background: #e6f4ea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .processing-step.active .step-icon {
+            background: #357a50;
+            color: #fff;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .processing-step.completed .step-icon {
+            background: #357a50;
+            color: #fff;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .processing-progress {
+            width: 100%;
+            height: 6px;
+            background: #e6f4ea;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .processing-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #357a50, #b7e2c6, #357a50);
+            background-size: 200% 100%;
+            border-radius: 3px;
+            width: 0%;
+            animation: progressMove 2s ease-in-out infinite;
+            transition: width 0.5s ease;
+        }
+
+        @keyframes progressMove {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .processing-tip {
+            font-size: 12px;
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<div class="step-bar">
+    <span class="step">填写岗位信息</span>
+    <span class="step-arrow">&gt;</span>
+    <span class="step active">选择简历</span>
+    <span class="step-arrow">&gt;</span>
+    <span class="step">准备完成</span>
+</div>
+
+<div class="main-title">想用哪份简历？</div>
+<div class="main-subtitle">了解您的求职经历，提高AI回答的针对性</div>
+
+<div class="resume-main">
+    <div class="resume-options">
+        <div class="resume-option" onclick="selectOption('upload')">
+            <svg class="resume-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="5" width="60" height="70" rx="8" fill="#e6f4ea"/>
+                <rect x="20" y="20" width="40" height="5" rx="2" fill="#b7e2c6"/>
+                <rect x="20" y="30" width="40" height="5" rx="2" fill="#b7e2c6"/>
+                <rect x="20" y="40" width="30" height="5" rx="2" fill="#b7e2c6"/>
+                <path d="M40 55 L50 65 L30 65 Z" fill="#357a50"/>
+                <path d="M40 65 L40 50" stroke="#357a50" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="resume-title">上传简历</div>
+            <div class="resume-desc">直接上传您的简历文件，支持PDF格式</div>
+        </div>
+        <div class="resume-option" onclick="selectOption('manual')">
+            <svg class="resume-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="5" width="60" height="70" rx="8" fill="#e6f4ea"/>
+                <rect x="20" y="20" width="40" height="5" rx="2" fill="#b7e2c6"/>
+                <rect x="20" y="30" width="40" height="5" rx="2" fill="#b7e2c6"/>
+                <rect x="20" y="40" width="30" height="5" rx="2" fill="#b7e2c6"/>
+                <path d="M55 60 L60 55 L65 60 L60 65 Z" fill="#357a50"/>
+                <path d="M60 55 L40 75" stroke="#357a50" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="resume-title">手动填写</div>
+            <div class="resume-desc">手动填写您的教育背景、工作经历等信息</div>
+        </div>
+    </div>
+
+    <form id="upload-section" class="upload-area" method="POST" action="{{ url_for('resume_select', job_id=job.0) }}"
+          enctype="multipart/form-data">
+        <input type="hidden" name="type" value="upload">
+        <svg class="upload-icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="#e6f4ea"/>
+            <path d="M30 15 L30 40" stroke="#357a50" stroke-width="3" stroke-linecap="round"/>
+            <path d="M20 25 L30 15 L40 25" stroke="#357a50" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <path d="M15 45 L45 45" stroke="#357a50" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="upload-title">拖拽简历到此处上传</div>
+        <div class="upload-desc">或点击下方按钮选择文件上传</div>
+        <input type="file" id="resume-file" name="resume_file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+               style="display:none">
+        <button type="button" class="upload-btn" onclick="document.getElementById('resume-file').click()">选择文件上传
+        </button>
+        <div id="file-name" style="margin-top:16px;font-size:16px;color:#357a50;"></div>
+        <div class="form-footer" style="margin-top:24px;">
+            <button type="button" class="btn btn-back" onclick="window.location.href='/job/create'">上一步</button>
+            <button type="submit" class="btn btn-next">下一步</button>
+        </div>
+    </form>
+
+    <form id="manual-section" class="manual-form" method="POST" action="{{ url_for('resume_select', job_id=job.0) }}">
+        <input type="hidden" name="type" value="manual">
+        <div class="form-group">
+            <label class="form-label" for="manual_real_name">姓名</label>
+            <input type="text" id="manual_real_name" name="real_name" class="form-input" placeholder="请输入您的姓名">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="manual_phone">电话</label>
+            <input type="tel" id="manual_phone" name="phone" class="form-input" placeholder="请输入您的电话号码">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="manual_email">邮箱</label>
+            <input type="email" id="manual_email" name="email" class="form-input" placeholder="请输入您的邮箱地址">
+        </div>
+        <div class="form-group">
+            <label class="form-label">教育背景</label>
+            <textarea name="education" class="form-input form-textarea"
+                      placeholder="请填写您的学校、专业、学历、在校时间等信息"></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">工作经历</label>
+            <textarea name="work_experience" class="form-input form-textarea"
+                      placeholder="请填写您的工作单位、职位、工作时间、工作内容等信息"></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">项目经验</label>
+            <textarea name="projects" class="form-input form-textarea"
+                      placeholder="请填写您参与过的项目名称、担任角色、项目内容、技术栈等信息"></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">技能特长</label>
+            <textarea name="skills" class="form-input form-textarea"
+                      placeholder="请填写您掌握的专业技能、语言能力、证书资质等信息"></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">自我评价</label>
+            <textarea name="self_evaluation" class="form-input form-textarea"
+                      placeholder="请简要描述您的性格特点、职业规划等"></textarea>
+        </div>
+        <div class="form-footer">
+            <button type="button" class="btn btn-back" onclick="window.location.href='/job/create'">上一步</button>
+            <button type="submit" class="btn btn-next">下一步</button>
+        </div>
+    </form>
+    <div id="processingOverlay" class="processing-overlay">
+        <div class="processing-container">
+            <div class="processing-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <div class="processing-title">正在处理您的简历</div>
+            <div class="processing-text">请稍候，我们正在为您分析简历内容...</div>
+            
+            <div class="processing-progress">
+                <div class="processing-progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="processing-steps">
+                <div class="processing-step" id="step1">
+                    <div class="step-icon">1</div>
+                    <span>上传文件中...</span>
+                </div>
+                <div class="processing-step" id="step2">
+                    <div class="step-icon">2</div>
+                    <span>解析文档内容...</span>
+                </div>
+                <div class="processing-step" id="step3">
+                    <div class="step-icon">3</div>
+                    <span>AI智能分析...</span>
+                </div>
+                <div class="processing-step" id="step4">
+                    <div class="step-icon">4</div>
+                    <span>生成结构化数据...</span>
+                </div>
+                <div class="processing-step" id="step5">
+                    <div class="step-icon">5</div>
+                    <span>计算岗位匹配度...</span>
+                </div>
+            </div>
+            
+            <div class="processing-tip">处理时间通常需要50-60秒，请耐心等待</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 选择简历上传方式
+    function selectOption(option) {
+        // 移除所有选项的active类
+        document.querySelectorAll('.resume-option').forEach(el => {
+            el.classList.remove('active');
+        });
+
+        // 隐藏所有内容区域
+        document.getElementById('upload-section').classList.remove('active');
+        document.getElementById('manual-section').classList.remove('active');
+
+        // 根据选择显示对应区域
+        if (option === 'upload') {
+            document.querySelectorAll('.resume-option')[0].classList.add('active');
+            document.getElementById('upload-section').classList.add('active');
+        } else if (option === 'manual') {
+            document.querySelectorAll('.resume-option')[1].classList.add('active');
+            document.getElementById('manual-section').classList.add('active');
+        }
+    }
+
+    // 文件上传处理
+    document.getElementById('resume-file').addEventListener('change', function (e) {
+        if (this.files && this.files[0]) {
+            const fileName = this.files[0].name;
+            document.getElementById('file-name').textContent = '已选择文件: ' + fileName;
+            // 保存文件名到localStorage
+            localStorage.setItem('resumeFileName', fileName);
+        }
+    });
+
+    // 页面加载时默认选择上传简历选项
+    window.onload = function () {
+        selectOption('upload');
+    };
+
+    // 处理表单提交和显示处理动画
+    document.getElementById('upload-section').addEventListener('submit', function () {
+        showProcessingAnimation();
+    });
+    
+    document.getElementById('manual-section').addEventListener('submit', function () {
+        showProcessingAnimation();
+    });
+    
+    // 显示处理动画并模拟进度
+    function showProcessingAnimation() {
+        // 显示处理遮罩
+        document.getElementById('processingOverlay').style.display = 'flex';
+        
+        // 获取进度条和步骤元素
+        const progressBar = document.getElementById('progressBar');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step4 = document.getElementById('step4');
+        
+        // 重置进度条和步骤状态
+        progressBar.style.width = '0%';
+        [step1, step2, step3, step4].forEach(step => {
+            step.classList.remove('active', 'completed');
+        });
+        
+        // 第一步：上传文件 (0-25%)
+        step1.classList.add('active');
+        animateProgress(0, 25, 1000, function() {
+            step1.classList.remove('active');
+            step1.classList.add('completed');
+            
+            // 第二步：解析文档 (25-50%)
+            step2.classList.add('active');
+            animateProgress(25, 50, 1500, function() {
+                step2.classList.remove('active');
+                step2.classList.add('completed');
+                
+                // 第三步：AI分析 (50-75%)
+                step3.classList.add('active');
+                animateProgress(50, 75, 2000, function() {
+                    step3.classList.remove('active');
+                    step3.classList.add('completed');
+                    
+                    // 第四步：生成数据 (75-95%)
+                    step4.classList.add('active');
+                    animateProgress(75, 95, 1500, function() {
+                        // 保持在95%，等待服务器响应后自动跳转
+                    });
+                });
+            });
+        });
+    }
+    
+    // 进度条动画函数
+    function animateProgress(from, to, duration, callback) {
+        const progressBar = document.getElementById('progressBar');
+        const startTime = performance.now();
+        
+        function updateProgress(currentTime) {
+            const elapsedTime = currentTime - startTime;
+            const progress = Math.min(from + (to - from) * (elapsedTime / duration), to);
+            
+            progressBar.style.width = progress + '%';
+            
+            if (elapsedTime < duration) {
+                requestAnimationFrame(updateProgress);
+            } else {
+                if (callback) callback();
+            }
+        }
+        
+        requestAnimationFrame(updateProgress);
+    }
+</script>
+</body>
+</html>
